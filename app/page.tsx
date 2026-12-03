@@ -1,4 +1,5 @@
 import Hero from "@/components/sections/Hero";
+import AnnouncementBanner from "@/components/sections/AnnouncementBanner";
 import About from "@/components/sections/About";
 import Motive from "@/components/sections/Motive";
 import Teams from "@/components/sections/Teams";
@@ -10,6 +11,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <AnnouncementBanner />
       <About />
       <Motive />
       <Teams />

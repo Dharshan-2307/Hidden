@@ -10,6 +10,7 @@
   --font-sans: "Inter", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
   --font-display: "Space Grotesk", sans-serif;
+  --font-handwriting: "Caveat", cursive;
 
   --color-ink: var(--bg);
   --color-paper: var(--text);

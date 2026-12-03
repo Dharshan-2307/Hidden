@@ -24,7 +24,7 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-[5vw] h-[95px] bg-[#0a0a0f] border-b border-[rgba(124,58,237,0.2)] shadow-md transition-all duration-300">
+      <nav className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-[5vw] h-[95px] bg-[#0a0a0f]/95 backdrop-blur-md border-b transition-all duration-300 ${pathname.startsWith('/gallery') ? 'border-amber-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.6)]' : 'border-white/[0.08] shadow-md'}`}>
 
         {/* Logos */}
         <div className="flex items-center gap-4 h-full relative z-50">

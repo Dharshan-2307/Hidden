@@ -1,10 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { useAdmin } from "@/context/AdminContext";
 import BorderGlow from "@/components/ui/BorderGlow";
 import { Send, Bug, Lightbulb, MessageSquare } from "lucide-react";
 
 export default function TechnicalSupportPage() {
+  const { addSupportTicket } = useAdmin();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -15,12 +17,15 @@ export default function TechnicalSupportPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Simulate submission
-    setTimeout(() => {
-      setIsSubmitted(true);
-      setFormData({ name: "", email: "", type: "bug", description: "" });
-      setTimeout(() => setIsSubmitted(false), 5000);
-    }, 1000);
+    addSupportTicket({
+      name: formData.name,
+      email: formData.email,
+      subject: `[${formData.type.toUpperCase()}] ${formData.name}`,
+      message: formData.description,
+    });
+    setIsSubmitted(true);
+    setFormData({ name: "", email: "", type: "bug", description: "" });
+    setTimeout(() => setIsSubmitted(false), 5000);
   };
 
   return (

@@ -61,7 +61,7 @@ export default function ResourcesPage() {
     }
   ];
 
-  const allResources = resources.length > 0 ? resources : defaultResources;
+  const allResources = [...resources, ...defaultResources];
 
   const getIcon = (type: string) => {
     switch (type) {

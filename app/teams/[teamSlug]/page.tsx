@@ -45,11 +45,15 @@ const teamData: Record<string, { name: string; color: string; description: strin
 
 export default function TeamDetailsPage({ params }: { params: Promise<{ teamSlug: string }> }) {
   const { teamSlug } = use(params);
+  const { teams } = useAdmin();
   const team = teamData[teamSlug as keyof typeof teamData];
 
   if (!team) {
     return <div className="min-h-screen bg-[var(--bg-primary)] text-white pt-32 text-center">Team not found</div>;
   }
+
+  const customMembers = Array.isArray(teams[teamSlug]) ? teams[teamSlug] : [];
+  const allMembers = [...customMembers, ...team.members];
 
   return (
     <div className="min-h-screen bg-[var(--bg-primary)] text-white pt-32 pb-24 relative overflow-hidden">
@@ -72,7 +76,7 @@ export default function TeamDetailsPage({ params }: { params: Promise<{ teamSlug
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-          {team.members.map(member => (
+          {allMembers.map(member => (
             <BorderGlow key={member.id} glowColor="192 100 60" className="group h-full">
               <div className="flex flex-col h-full relative overflow-hidden bg-[#0a0a0f] rounded-2xl">
                 <div className="relative aspect-square overflow-hidden">
