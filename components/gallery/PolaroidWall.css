@@ -1,0 +1,1128 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   PolaroidWall.css — ISTE Polaroid Wall & Memory Pinboard
+   Namespace: .pw-* (Guarantees zero style conflicts with PhotoBooth or site)
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ─── ROOT CONTAINER & CORK/STUDIO AMBIENCE ─── */
+.pw-root {
+  --pw-board-bg: #11141c;
+  --pw-cork-dark: #191e2b;
+  --pw-cork-light: #21293a;
+  --pw-paper-cream: #fbf7ee;
+  --pw-paper-shadow: rgba(0, 0, 0, 0.45);
+  --pw-ink: #2b2520;
+  --pw-ink-muted: #5e544c;
+  --pw-cyan: #00f0ff;
+  --pw-amber: #f59e0b;
+  --pw-purple: #c084fc;
+  --pw-red-pin: #ef4444;
+  --pw-tape-yellow: rgba(254, 240, 138, 0.55);
+  --pw-tape-cyan: rgba(165, 243, 252, 0.55);
+  
+  position: relative;
+  min-height: 100vh;
+  background-color: var(--pw-board-bg);
+  /* Cork / Felt pinboard texture with subtle grid dot depth */
+  background-image: 
+    radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.08) 0%, transparent 60%),
+    radial-gradient(circle at 85% 30%, rgba(192, 132, 252, 0.06) 0%, transparent 50%),
+    radial-gradient(circle, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 28px 28px, 56px 56px, 56px 56px;
+  color: #e2e8f0;
+  font-family: 'Space Grotesk', -apple-system, sans-serif;
+  overflow-x: hidden;
+  padding-bottom: 8rem;
+}
+
+/* ─── BACKGROUND PHOTO MOSAIC LAYER (SOLUTION 1) ─── */
+.pw-bg-mosaic-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1800px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.18;
+  filter: grayscale(35%) contrast(115%);
+  mask-image: radial-gradient(ellipse 95% 85% at 50% 20%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.45) 55%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 95% 85% at 50% 20%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.45) 55%, transparent 100%);
+}
+
+.pw-bg-mosaic-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  width: 116%;
+  margin-left: -8%;
+  margin-top: -3%;
+  transform: rotate(-1.5deg) scale(1.04);
+  transform-origin: center top;
+}
+
+@media (min-width: 640px) {
+  .pw-bg-mosaic-grid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pw-bg-mosaic-grid {
+    grid-template-columns: repeat(7, 1fr);
+    gap: 22px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .pw-bg-mosaic-grid {
+    grid-template-columns: repeat(8, 1fr);
+    gap: 26px;
+  }
+}
+
+.pw-bg-mosaic-card {
+  position: relative;
+  aspect-ratio: 1 / 1.15;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.pw-bg-mosaic-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.9;
+}
+
+/* Atmospheric Vignette over mosaic */
+.pw-bg-mosaic-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1800px;
+  pointer-events: none;
+  z-index: 1;
+  background: 
+    radial-gradient(ellipse 80% 65% at 50% 12%, transparent 15%, rgba(17, 20, 28, 0.75) 60%, #11141c 100%),
+    linear-gradient(to bottom, rgba(17, 20, 28, 0.3) 0%, rgba(17, 20, 28, 0.85) 60%, #11141c 100%);
+}
+
+/* ─── DRAMATIC STUDIO TRACK LIGHTS CONE GLOW ─── */
+.pw-overhead-lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 720px;
+  pointer-events: none;
+  background: 
+    radial-gradient(ellipse 42% 70% at 18% -8%, rgba(255, 235, 180, 0.22), transparent 70%),
+    radial-gradient(ellipse 55% 85% at 50% -12%, rgba(0, 240, 255, 0.16), transparent 75%),
+    radial-gradient(ellipse 42% 70% at 82% -8%, rgba(254, 215, 170, 0.22), transparent 70%);
+  z-index: 2;
+  mix-blend-mode: screen;
+}
+
+/* ─── HEADER / PINBOARD CANOPY ─── */
+.pw-header {
+  position: relative;
+  z-index: 10;
+  padding: 8rem 1.5rem 3rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.pw-header-stamp-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.pw-stamp-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #00f0ff;
+  background: rgba(0, 240, 255, 0.08);
+  border: 1px dashed rgba(0, 240, 255, 0.35);
+  padding: 0.35rem 0.85rem;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pw-stamp-badge.alt {
+  color: #ffd166;
+  background: rgba(255, 209, 102, 0.08);
+  border-color: rgba(255, 209, 102, 0.35);
+}
+
+.pw-header-title {
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: #ffffff;
+  margin: 0.5rem 0 1rem;
+  text-shadow: 0 4px 25px rgba(0, 0, 0, 0.8);
+}
+
+.pw-header-title span.accent {
+  background: linear-gradient(135deg, #f59e0b 0%, #ffd166 50%, #00f0ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.pw-header-subtitle {
+  font-family: 'Caveat', cursive;
+  font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+  color: #d1d5db;
+  max-width: 720px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.35;
+  transform: rotate(-1deg);
+  letter-spacing: 0.02em;
+}
+
+.pw-header-subtitle em {
+  font-style: normal;
+  color: #ffd166;
+  text-decoration: underline wavy rgba(255, 209, 102, 0.6);
+  text-underline-offset: 4px;
+}
+
+/* ─── SWITCHER / BOARD CONTROL BAR ─── */
+.pw-controls-card {
+  background: rgba(22, 27, 39, 0.85);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  padding: 1.25rem 1.75rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .pw-controls-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* Filter Push-Pin Buttons */
+.pw-filters-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.pw-filter-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  color: #9ca3af;
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.pw-filter-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.25);
+  transform: translateY(-1px);
+}
+
+.pw-filter-btn.active {
+  color: #ffffff;
+  background: rgba(0, 240, 255, 0.14);
+  border-color: rgba(0, 240, 255, 0.6);
+  box-shadow: 0 0 16px rgba(0, 240, 255, 0.25);
+}
+
+.pw-filter-btn.active.culture {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.6);
+  box-shadow: 0 0 16px rgba(245, 158, 11, 0.25);
+}
+
+.pw-filter-btn.active.bts {
+  background: rgba(192, 132, 252, 0.14);
+  border-color: rgba(192, 132, 252, 0.6);
+  box-shadow: 0 0 16px rgba(192, 132, 252, 0.25);
+}
+
+/* Secondary Actions / View Toggle */
+.pw-actions-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.pw-view-toggle {
+  display: inline-flex;
+  background: rgba(10, 12, 18, 0.7);
+  padding: 0.25rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.pw-toggle-btn {
+  padding: 0.45rem 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #94a3b8;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.pw-toggle-btn.active {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.pw-shuffle-btn {
+  padding: 0.5rem 0.95rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #ffd166;
+  background: rgba(255, 209, 102, 0.08);
+  border: 1px solid rgba(255, 209, 102, 0.25);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.pw-shuffle-btn:hover {
+  background: rgba(255, 209, 102, 0.18);
+  transform: translateY(-1px) rotate(2deg);
+}
+
+/* Comparison banner link to switch back to Photo Booth */
+.pw-switch-banner {
+  margin-top: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.82rem;
+  color: #94a3b8;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.pw-switch-banner:hover {
+  color: #00f0ff;
+  border-color: rgba(0, 240, 255, 0.4);
+  background: rgba(0, 240, 255, 0.05);
+}
+
+/* ─── STAGE CONTAINER ─── */
+.pw-stage {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 1.5rem 2rem 4rem;
+  position: relative;
+  z-index: 5;
+}
+
+/* ─── PINBOARD GRID (MASONRY-LIKE SCATTER) ─── */
+.pw-board-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 2.75rem 2rem;
+  perspective: 1200px;
+}
+
+@media (min-width: 640px) {
+  .pw-board-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .pw-board-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3.25rem 2.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .pw-board-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 3.5rem 2.25rem;
+  }
+}
+
+/* ─── POLAROID CARD ─── */
+.pw-polaroid-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+.pw-polaroid {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  background: var(--pw-paper-cream);
+  padding: 0.95rem 0.95rem 1.45rem;
+  border-radius: 2px;
+  box-shadow: 
+    0 12px 28px rgba(0, 0, 0, 0.4),
+    0 2px 6px rgba(0, 0, 0, 0.2),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.04);
+  transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+              box-shadow 0.35s ease,
+              z-index 0.1s ease;
+  user-select: none;
+  transform-origin: center center;
+}
+
+/* Hover Lift Effect */
+.pw-polaroid-wrapper:hover .pw-polaroid {
+  transform: translateY(-14px) scale(1.04) rotate(0deg) !important;
+  box-shadow: 
+    0 28px 50px rgba(0, 0, 0, 0.65),
+    0 8px 18px rgba(0, 0, 0, 0.35),
+    0 0 0 2px rgba(0, 240, 255, 0.4);
+  z-index: 40;
+}
+
+/* Photo Cutout Frame */
+.pw-photo-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.05;
+  background: #18181b;
+  overflow: hidden;
+  box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.4);
+}
+
+.pw-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+  filter: contrast(104%) saturate(98%);
+}
+
+.pw-polaroid-wrapper:hover .pw-photo-img {
+  transform: scale(1.05);
+}
+
+/* Subtle Film Vignette Overlay */
+.pw-photo-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, transparent 65%, rgba(0, 0, 0, 0.3) 100%);
+  mix-blend-mode: multiply;
+}
+
+/* Bottom Chin & Handwritten Caption */
+.pw-chin {
+  margin-top: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.pw-caption {
+  font-family: 'Kalam', cursive;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--pw-ink);
+  line-height: 1.25;
+  margin: 0;
+  letter-spacing: -0.01em;
+  word-break: break-word;
+}
+
+.pw-event-tag {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: var(--pw-ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding-top: 0.3rem;
+  border-top: 1px dashed rgba(0, 0, 0, 0.12);
+}
+
+/* Vintage Date Stamp */
+.pw-date-stamp {
+  font-family: 'Courier New', monospace;
+  font-size: 0.65rem;
+  color: #b91c1c;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  opacity: 0.8;
+}
+
+/* ─── AUTHENTIC ATTACHMENTS (PUSH-PINS & WASHI TAPE) ─── */
+
+/* 1. Red Push-Pin */
+.pw-pin {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fca5a5, #dc2626 60%, #991b1b 100%);
+  box-shadow: 
+    0 6px 10px rgba(0, 0, 0, 0.5),
+    inset 0 1px 2px rgba(255, 255, 255, 0.8);
+  z-index: 10;
+}
+
+.pw-pin::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 6px;
+  width: 5px;
+  height: 8px;
+  background: #334155;
+  border-radius: 1px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* 2. Cyan Push-Pin */
+.pw-pin.cyan {
+  background: radial-gradient(circle at 35% 35%, #a5f3fc, #06b6d4 60%, #0e7490 100%);
+}
+
+/* 3. Gold Push-Pin */
+.pw-pin.gold {
+  background: radial-gradient(circle at 35% 35%, #fef08a, #eab308 60%, #a16207 100%);
+}
+
+/* 4. Washi Tape Corners */
+.pw-tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 82px;
+  height: 22px;
+  background: rgba(254, 240, 138, 0.65);
+  backdrop-filter: blur(2px);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+  clip-path: polygon(
+    0% 4%, 4% 0%, 96% 0%, 100% 6%, 98% 92%, 94% 100%, 6% 100%, 0% 90%
+  );
+  opacity: 0.88;
+}
+
+.pw-tape.cyan {
+  background: rgba(165, 243, 252, 0.65);
+  transform: translateX(-50%) rotate(3deg);
+}
+
+.pw-tape.purple {
+  background: rgba(233, 213, 255, 0.65);
+  transform: translateX(-50%) rotate(-4deg);
+}
+
+/* ─── VINTAGE INK STAMPS ON POLAROIDS ─── */
+.pw-rubber-stamp {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  border: 1.5px solid rgba(185, 28, 28, 0.65);
+  color: rgba(185, 28, 28, 0.75);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.52rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 0.15rem 0.35rem;
+  text-transform: uppercase;
+  transform: rotate(-8deg);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.pw-rubber-stamp.verified {
+  border-color: rgba(13, 148, 136, 0.7);
+  color: rgba(13, 148, 136, 0.8);
+  transform: rotate(5deg);
+}
+
+/* ─── CLUSTERED BY EVENT VIEW ─── */
+.pw-event-section {
+  margin-bottom: 5rem;
+  position: relative;
+}
+
+.pw-event-board-header {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding: 1.4rem 1.75rem;
+  background: rgba(18, 23, 34, 0.7);
+  border-left: 4px solid var(--event-accent, #00f0ff);
+  border-radius: 0 12px 12px 0;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  position: relative;
+}
+
+.pw-event-board-header-top {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .pw-event-board-header-top {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* ─── Sub-phase / Album Chips Row ─── */
+.pw-phase-chips-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding-top: 0.75rem;
+  border-top: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+.pw-phase-chip-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #64748b;
+  margin-right: 0.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.pw-phase-chip {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #94a3b8;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.pw-phase-chip:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.28);
+  transform: translateY(-1px);
+}
+
+.pw-phase-chip.active {
+  color: #070a10;
+  background: var(--event-accent, #00f0ff);
+  border-color: var(--event-accent, #00f0ff);
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.35);
+  font-weight: 700;
+}
+
+.pw-phase-tag-badge {
+  color: #00f0ff;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.pw-event-header-left h3 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 0.35rem;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.pw-event-header-left p {
+  margin: 0;
+  font-family: 'Caveat', cursive;
+  font-size: 1.2rem;
+  color: #94a3b8;
+}
+
+.pw-event-header-stats {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.pw-stat-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: #d1d5db;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+}
+
+/* ─── EXPANDED LIGHTBOX ("HOLD TO THE LIGHT") ─── */
+.pw-lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(5, 7, 12, 0.92);
+  backdrop-filter: blur(16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.pw-lightbox-card {
+  position: relative;
+  max-width: 580px;
+  width: 100%;
+  background: var(--pw-paper-cream);
+  padding: 1.5rem 1.5rem 2.25rem;
+  border-radius: 4px;
+  box-shadow: 
+    0 35px 80px rgba(0, 0, 0, 0.85),
+    0 10px 25px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  transform-style: preserve-3d;
+  user-select: none;
+}
+
+.pw-lightbox-frame {
+  position: relative;
+  width: 100%;
+  max-height: 58vh;
+  aspect-ratio: 4 / 3.8;
+  background: #000;
+  overflow: hidden;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.6);
+  border-radius: 2px;
+}
+
+.pw-lightbox-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #111;
+  display: block;
+}
+
+.pw-lightbox-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.pw-lightbox-caption {
+  font-family: 'Kalam', cursive;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--pw-ink);
+  line-height: 1.25;
+  margin: 0;
+}
+
+.pw-lightbox-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--pw-ink-muted);
+  border-top: 1px dashed rgba(0, 0, 0, 0.15);
+  padding-top: 0.5rem;
+}
+
+/* Lightbox Navigation Buttons */
+.pw-lightbox-close {
+  position: absolute;
+  top: -46px;
+  right: 0;
+  width: 38px;
+  height: 38px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pw-lightbox-close:hover {
+  background: rgba(239, 68, 68, 0.8);
+  border-color: #ef4444;
+  transform: rotate(90deg);
+}
+
+.pw-lightbox-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 120;
+}
+
+.pw-lightbox-arrow:hover {
+  background: rgba(0, 240, 255, 0.7);
+  border-color: #00f0ff;
+  color: #000;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.pw-lightbox-prev {
+  left: -65px;
+}
+
+.pw-lightbox-next {
+  right: -65px;
+}
+
+@media (max-width: 768px) {
+  .pw-lightbox-arrow {
+    width: 38px;
+    height: 38px;
+    font-size: 1.2rem;
+  }
+  .pw-lightbox-prev {
+    left: 8px;
+    top: 38%;
+  }
+  .pw-lightbox-next {
+    right: 8px;
+    top: 38%;
+  }
+}
+
+/* Sound toggle button in header */
+.pw-sound-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #94a3b8;
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-family: 'JetBrains Mono', monospace;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all 0.2s ease;
+}
+
+.pw-sound-btn.active {
+  color: #00f0ff;
+  border-color: rgba(0, 240, 255, 0.4);
+  background: rgba(0, 240, 255, 0.08);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   CLOTHESLINE DRYING WIRE REEL (OPTION B: FEATURED HIGHLIGHTS)
+   ═══════════════════════════════════════════════════════════════════════ */
+.pw-clothesline-wrapper {
+  position: relative;
+  z-index: 12;
+  margin: 2rem auto 2.5rem;
+  max-width: 1320px;
+  width: 100%;
+  padding: 0 1rem;
+}
+
+.pw-clothesline-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+  padding: 0 0.5rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pw-clothesline-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #f59e0b;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.pw-clothesline-hint {
+  font-family: 'Caveat', cursive;
+  font-size: 1.15rem;
+  color: #94a3b8;
+}
+
+.pw-clothesline-track {
+  position: relative;
+  width: 100%;
+  padding-top: 1.25rem;
+  overflow-x: auto;
+  overflow-y: visible;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-bottom: 1.25rem;
+}
+
+.pw-clothesline-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hanging Wire Cable with subtle catenary sag */
+.pw-clothesline-wire {
+  position: absolute;
+  top: 18px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #475569 0%, #94a3b8 15%, #cbd5e1 50%, #94a3b8 85%, #475569 100%);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.8), 0 0 1px rgba(255, 255, 255, 0.3);
+  z-index: 2;
+  border-radius: 999px;
+}
+
+/* Metallic Wall Anchors */
+.pw-wire-anchor {
+  position: absolute;
+  top: 13px;
+  width: 12px;
+  height: 12px;
+  background: radial-gradient(circle, #cbd5e1 30%, #475569 80%);
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.9), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+  z-index: 4;
+}
+
+.pw-wire-anchor.left {
+  left: 0;
+}
+
+.pw-wire-anchor.right {
+  right: 0;
+}
+
+/* Cards Row */
+.pw-clothesline-cards {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1.8rem;
+  min-width: max-content;
+  padding: 0 1.5rem;
+  position: relative;
+  z-index: 3;
+}
+
+@media (max-width: 1100px) {
+  .pw-clothesline-cards {
+    justify-content: flex-start;
+  }
+}
+
+/* Individual Hanging Polaroid Card */
+.pw-clothesline-card {
+  position: relative;
+  width: 205px;
+  background: #fbf7ee;
+  padding: 10px 10px 18px;
+  border-radius: 3px;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.65), 0 3px 8px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transform-origin: 50% -12px;
+  animation: pwSway var(--sway-dur, 4s) ease-in-out infinite alternate;
+  animation-delay: var(--sway-delay, 0s);
+  transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.3s ease, z-index 0.1s;
+  user-select: none;
+}
+
+.pw-clothesline-card:hover {
+  animation-play-state: paused;
+  transform: translateY(4px) scale(1.05) rotate(0deg) !important;
+  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.85), 0 0 20px rgba(245, 158, 11, 0.25);
+  z-index: 25;
+}
+
+/* Wooden Clothespin Peg */
+.pw-clothespin {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 11px;
+  height: 28px;
+  background: linear-gradient(to right, #b48a56, #deb887 45%, #946838);
+  border-radius: 2px 2px 3px 3px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+  z-index: 5;
+}
+
+.pw-clothespin::after {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: -1px;
+  right: -1px;
+  height: 3px;
+  background: #4a3b2c;
+  border-radius: 1px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Photo within the card */
+.pw-clothesline-img-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #11141c;
+  overflow: hidden;
+  border-radius: 1px;
+}
+
+.pw-clothesline-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.pw-clothesline-card:hover .pw-clothesline-img {
+  transform: scale(1.06);
+}
+
+/* Badge on photo */
+.pw-clothesline-badge {
+  position: absolute;
+  bottom: 6px;
+  left: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: rgba(10, 12, 18, 0.85);
+  backdrop-filter: blur(4px);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Caption on bottom chin */
+.pw-clothesline-caption {
+  font-family: 'Caveat', cursive;
+  font-size: 1.15rem;
+  color: #2b2520;
+  text-align: center;
+  margin-top: 8px;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pw-clothesline-date {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  color: #786a5b;
+  text-align: center;
+  margin-top: 2px;
+  letter-spacing: 0.05em;
+}
+
+/* Sway Keyframe Animation */
+@keyframes pwSway {
+  0% {
+    transform: rotate(calc(var(--base-tilt, 0deg) - 2.5deg));
+  }
+  100% {
+    transform: rotate(calc(var(--base-tilt, 0deg) + 2.5deg));
+  }
+}
+
