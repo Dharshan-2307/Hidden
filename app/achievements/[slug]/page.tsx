@@ -1,8 +1,16 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { achievementsData } from "@/lib/data/achievements";
-import { ChevronLeft, Calendar, Users, Trophy, Image as ImageIcon, Share2, Link as LinkIcon } from "lucide-react";
-import { FaLinkedin, FaTwitter } from "react-icons/fa";
+import {
+  ChevronLeft,
+  Calendar,
+  Users,
+  Trophy,
+  Image as ImageIcon,
+  ExternalLink,
+  Layers,
+  Award,
+} from "lucide-react";
 import BorderGlow from "@/components/ui/BorderGlow";
 
 export async function generateStaticParams() {
@@ -17,136 +25,152 @@ export default async function AchievementDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const resolvedParams = await params;
-  const achievement = achievementsData.find((a) => a.slug === resolvedParams.slug);
+  const achievement = achievementsData.find(
+    (a) => a.slug === resolvedParams.slug
+  );
 
   if (!achievement) {
     notFound();
   }
 
   return (
-    <div className="min-h-screen bg-[#04060f] text-white pt-32 pb-24 relative overflow-hidden font-inter">
-      {/* Background glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[80%] h-[500px] bg-[rgba(124,58,237,0.1)] blur-[150px] pointer-events-none rounded-full"></div>
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] pt-32 pb-24 relative overflow-hidden font-sans">
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[80%] h-[420px] bg-[var(--secondary)]/10 blur-[150px] pointer-events-none rounded-full" />
 
       <div className="container mx-auto px-[5vw] relative z-10 max-w-5xl">
-        
-        {/* Navigation */}
-        <Link 
-          href="/achievements" 
-          className="inline-flex items-center gap-2 text-gray-400 hover:text-white transition-colors mb-12 font-mono text-sm tracking-wider uppercase group"
+        {/* Back Breadcrumb */}
+        <Link
+          href="/achievements"
+          className="inline-flex items-center gap-2 text-[var(--muted)] hover:text-white transition-colors mb-10 font-mono text-xs tracking-wider uppercase group"
         >
-          <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center border border-white/10 group-hover:bg-white/10 transition-colors">
+          <span className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center border border-white/10 group-hover:bg-white/10 transition-colors">
             <ChevronLeft size={16} />
-          </div>
+          </span>
           Back to Achievements
         </Link>
 
-        {/* Header Section */}
-        <div className="mb-16">
-          <div className="flex flex-wrap items-center gap-3 mb-6">
-            <div className="inline-flex items-center gap-2 bg-[rgba(124,58,237,0.1)] text-[rgba(124,58,237,1)] px-4 py-2 rounded-full text-sm font-mono font-bold uppercase tracking-wider border border-[rgba(124,58,237,0.2)]">
-              <Trophy size={16} /> {achievement.category}
-            </div>
-            {achievement.featured && (
-              <div className="inline-flex items-center gap-2 bg-[rgba(255,193,7,0.1)] text-[rgba(255,193,7,1)] px-4 py-2 rounded-full text-sm font-mono font-bold uppercase tracking-wider border border-[rgba(255,193,7,0.2)] shadow-[0_0_15px_rgba(255,193,7,0.1)]">
-                <Trophy size={16} className="text-[rgba(255,193,7,1)]" /> Featured
-              </div>
-            )}
+        {/* Header */}
+        <div className="mb-12">
+          <div className="flex flex-wrap items-center gap-2.5 mb-5">
+            <span className="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-[var(--secondary)]/20 text-purple-200 border border-[var(--secondary)]/40">
+              {achievement.scope} Achievement
+            </span>
+            <span className="inline-flex items-center gap-1.5 bg-[var(--primary)]/15 text-[var(--primary)] px-3.5 py-1.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider border border-[var(--primary)]/30">
+              <Award size={14} /> {achievement.tier}
+            </span>
+            <span className="inline-flex items-center gap-1.5 bg-white/5 text-white px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold uppercase tracking-wider border border-white/10">
+              <Trophy size={14} className="text-[var(--primary)]" />{" "}
+              {achievement.category}
+            </span>
+            <span className="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold bg-white/5 text-gray-200 border border-white/10">
+              {achievement.outcome}
+            </span>
           </div>
-          <h1 className="text-4xl md:text-6xl font-space font-extrabold mb-6 text-white leading-tight">
+
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-display font-extrabold mb-5 text-white leading-tight">
             {achievement.title}
           </h1>
-          
-          <div className="flex flex-wrap gap-6 text-gray-400 font-mono text-sm">
+
+          <div className="flex flex-wrap gap-5 text-[var(--muted)] font-mono text-xs sm:text-sm">
             <div className="flex items-center gap-2">
-              <Calendar size={18} className="text-[rgba(0,212,255,1)]" />
+              <Calendar size={16} className="text-[var(--primary)]" />
               {achievement.date}
             </div>
             <div className="flex items-center gap-2">
-              <Users size={18} className="text-[rgba(0,212,255,1)]" />
+              <Users size={16} className="text-[var(--primary)]" />
               {achievement.teamName}
             </div>
+            {achievement.wing && (
+              <div className="flex items-center gap-2">
+                <Layers size={16} className="text-[var(--primary)]" />
+                {achievement.wing}
+              </div>
+            )}
           </div>
         </div>
 
-        {/* Main Image */}
+        {/* Hero Visual */}
         {achievement.images && achievement.images.length > 0 && (
-          <div className="mb-16 rounded-3xl overflow-hidden border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
-            <img 
-              src={achievement.images[0]} 
-              alt={achievement.title} 
+          <div className="mb-14 rounded-3xl overflow-hidden border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.45)]">
+            <img
+              src={achievement.images[0]}
+              alt={achievement.title}
               loading="lazy"
-              className="w-full max-h-[600px] object-cover"
+              className="w-full max-h-[540px] object-cover"
             />
           </div>
         )}
 
-        {/* Content Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 mb-20">
-          
-          {/* Main Story */}
+        {/* Case Study Split */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 mb-16">
+          {/* Left 2/3: Story */}
           <div className="lg:col-span-2">
-            <h2 className="text-2xl font-space font-bold mb-6 text-white">The Story</h2>
-            <div className="prose prose-invert prose-lg max-w-none font-inter text-gray-300 leading-relaxed">
-              {achievement.fullStory ? (
-                <p>{achievement.fullStory}</p>
-              ) : (
-                <p>{achievement.description}</p>
-              )}
+            <h2 className="text-2xl font-display font-bold mb-5 text-white">
+              Case Study &amp; Impact
+            </h2>
+            <div className="space-y-4 text-gray-300 text-base sm:text-lg leading-relaxed">
+              <p className="text-white/90 font-medium">{achievement.description}</p>
+              {achievement.fullStory && <p>{achievement.fullStory}</p>}
             </div>
           </div>
 
-          {/* Sidebar */}
-          <div className="space-y-8">
-            <BorderGlow glowColor="124 58 237" className="w-full rounded-2xl">
-              <div className="bg-[#0f0f1a] p-6 rounded-xl border border-white/5 h-full">
-                <h3 className="text-xl font-space font-bold mb-6 text-white flex items-center gap-2">
-                  <Users size={20} className="text-[rgba(124,58,237,1)]" /> Team Members
+          {/* Right 1/3: Team, Wing & Proof */}
+          <div className="space-y-6">
+            <BorderGlow glowColor="0 255 200" className="w-full rounded-2xl">
+              <div className="bg-[var(--bg2)] p-6 rounded-xl border border-white/5 h-full">
+                <h3 className="text-lg font-display font-bold mb-5 text-white flex items-center gap-2">
+                  <Users size={18} className="text-[var(--primary)]" /> Team Members
                 </h3>
-                <ul className="space-y-4">
+                <ul className="space-y-3.5">
                   {achievement.teamMembers.map((member, i) => (
                     <li key={i} className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[rgba(124,58,237,0.2)] to-[rgba(0,212,255,0.2)] flex items-center justify-center border border-white/10 text-white font-jetbrains font-bold text-sm">
+                      <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[var(--primary)]/20 to-[var(--secondary)]/20 flex items-center justify-center border border-white/10 text-white font-mono font-bold text-xs">
                         {member.charAt(0)}
                       </div>
-                      <span className="font-inter text-gray-200">{member}</span>
+                      <span className="text-sm text-gray-200">{member}</span>
                     </li>
                   ))}
                 </ul>
               </div>
             </BorderGlow>
 
-            <div className="bg-white/5 p-6 rounded-2xl border border-white/10">
-              <h3 className="text-xl font-space font-bold mb-6 text-white flex items-center gap-2">
-                <Share2 size={20} className="text-[rgba(0,212,255,1)]" /> Share
-              </h3>
-              <div className="flex gap-3">
-                <button className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors text-sm font-inter">
-                  <LinkIcon size={16} /> Copy Link
-                </button>
-                <button className="w-12 h-12 flex items-center justify-center rounded-xl bg-[#0077b5]/20 hover:bg-[#0077b5]/40 border border-[#0077b5]/30 text-[#0077b5] transition-colors">
-                  <FaLinkedin size={20} />
-                </button>
-                <button className="w-12 h-12 flex items-center justify-center rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white transition-colors">
-                  <FaTwitter size={20} />
-                </button>
+            {achievement.proofUrl && (
+              <div className="bg-[var(--bg2)] p-6 rounded-2xl border border-white/10">
+                <h3 className="text-base font-display font-bold mb-2 text-white">
+                  Verified Proof
+                </h3>
+                <p className="text-xs text-[var(--muted)] mb-4">
+                  Inspect the repository, paper, or build artifact behind this win.
+                </p>
+                <a
+                  href={achievement.proofUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[var(--primary)] text-black font-semibold text-sm hover:opacity-90 transition-opacity"
+                >
+                  <ExternalLink size={15} />
+                  {achievement.proofLabel || "View External Proof"}
+                </a>
               </div>
-            </div>
+            )}
           </div>
         </div>
 
-        {/* Additional Photos Gallery (if more than 1 image) */}
+        {/* Additional Gallery */}
         {achievement.images && achievement.images.length > 1 && (
           <div>
-            <h2 className="text-2xl font-space font-bold mb-8 text-white flex items-center gap-2">
-              <ImageIcon size={24} className="text-[rgba(0,212,255,1)]" /> Event Gallery
+            <h2 className="text-2xl font-display font-bold mb-6 text-white flex items-center gap-2">
+              <ImageIcon size={22} className="text-[var(--primary)]" /> Gallery
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {achievement.images.slice(1).map((img, i) => (
-                <div key={i} className="rounded-2xl overflow-hidden border border-white/10 group h-64">
-                  <img 
-                    src={img} 
-                    alt={`${achievement.title} - photo ${i+2}`} 
+                <div
+                  key={i}
+                  className="rounded-2xl overflow-hidden border border-white/10 group h-64"
+                >
+                  <img
+                    src={img}
+                    alt={`${achievement.title} - photo ${i + 2}`}
                     loading="lazy"
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
@@ -155,7 +179,6 @@ export default async function AchievementDetailPage({
             </div>
           </div>
         )}
-
       </div>
     </div>
   );
