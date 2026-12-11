@@ -34,8 +34,68 @@ export default async function AchievementDetailPage({
   }
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] pt-32 pb-24 relative overflow-hidden font-sans">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[80%] h-[420px] bg-[var(--secondary)]/10 blur-[150px] pointer-events-none rounded-full" />
+    <div className="min-h-screen bg-[#070a12] text-[var(--text)] pt-32 pb-24 relative overflow-hidden font-sans">
+      {/* ── VICTORIOUS HALL-OF-CHAMPIONS BACKDROP ─────────────────────────── */}
+      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        {/* Victory Aura from the achievement's own photo */}
+        {achievement.images?.[0] && (
+          <img
+            src={achievement.images[0]}
+            alt=""
+            aria-hidden="true"
+            className="absolute -top-20 left-1/2 -translate-x-1/2 w-[1200px] h-[680px] object-cover opacity-30 blur-[95px] saturate-150"
+          />
+        )}
+
+        {/* Championship Gold & Emerald Stage Spotlights */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background: [
+              "radial-gradient(ellipse 75% 48% at 50% -4%, rgba(245, 158, 11, 0.34), transparent 65%)",
+              "radial-gradient(ellipse 55% 45% at 15% 24%, rgba(0, 255, 200, 0.22), transparent 64%)",
+              "radial-gradient(ellipse 55% 45% at 86% 28%, rgba(123, 47, 255, 0.24), transparent 66%)",
+              "radial-gradient(ellipse 65% 45% at 50% 88%, rgba(245, 158, 11, 0.18), transparent 68%)",
+            ].join(", "),
+          }}
+        />
+
+        {/* Victorious Laurel Crest & Rising Podium Rays */}
+        <svg
+          className="absolute inset-0 w-full h-full opacity-45"
+          viewBox="0 0 1440 900"
+          preserveAspectRatio="xMidYMid slice"
+          fill="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="vic-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#fbbf24" stopOpacity="0.85" />
+              <stop offset="55%" stopColor="#00ffc8" stopOpacity="0.6" />
+              <stop offset="100%" stopColor="#7b2fff" stopOpacity="0.5" />
+            </linearGradient>
+          </defs>
+
+          {/* Subtle ascending victory rays from top-center */}
+          <path d="M720 -40 L260 620 M720 -40 L480 680 M720 -40 L960 680 M720 -40 L1180 620" stroke="url(#vic-gold)" strokeWidth="1" strokeDasharray="5 8" />
+
+          {/* Championship Crest Rings */}
+          <circle cx="720" cy="240" r="240" stroke="url(#vic-gold)" strokeWidth="1.4" strokeDasharray="4 6" />
+          <circle cx="720" cy="240" r="175" stroke="url(#vic-gold)" strokeWidth="1" />
+
+          {/* Sweeping Podium Ribbons */}
+          <path d="M-100 540 Q 380 410, 720 510 T 1540 440" stroke="url(#vic-gold)" strokeWidth="1.4" />
+          <path d="M-100 620 Q 380 490, 720 590 T 1540 520" stroke="url(#vic-gold)" strokeWidth="1" strokeDasharray="6 7" />
+        </svg>
+
+        {/* Fine Film Grain */}
+        <svg className="absolute inset-0 w-full h-full opacity-[0.03]" aria-hidden="true">
+          <filter id="vic-grain">
+            <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" />
+          </filter>
+          <rect width="100%" height="100%" filter="url(#vic-grain)" />
+        </svg>
+      </div>
 
       <div className="container mx-auto px-[5vw] relative z-10 max-w-5xl">
         {/* Back Breadcrumb */}

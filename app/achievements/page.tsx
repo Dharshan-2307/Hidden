@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import SpotlightCard from "@/components/ui/SpotlightCard";
 import LogoLoop from "@/components/ui/LogoLoop";
+import ClickSpark from "@/components/ui/ClickSpark";
 import { useAdmin } from "@/context/AdminContext";
 import {
   achievementsData,
@@ -170,8 +171,18 @@ export default function AchievementsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070a12] text-[var(--text)] overflow-hidden font-sans relative">
-      {/* ── GLOBAL TRACK-LIGHTING, VICTORY AURA & FILM GRAIN ───────────────── */}
+    <ClickSpark
+      sparkColor={["#fbbf24", "#00ffc8", "#7b2fff", "#ffffff"]}
+      sparkSize={14}
+      sparkRadius={28}
+      sparkCount={9}
+      duration={450}
+      glow={0.5}
+      extraScale={1}
+      shape="line"
+    >
+      <div className="min-h-screen bg-[#070a12] text-[var(--text)] overflow-hidden font-sans relative">
+      {/* ── GLOBAL ARCHITECTURAL BACKDROP, VICTORY AURA & LIGHTING ─────────── */}
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
         {/* Victory Aura: blurred ambient color wash from flagship victory */}
         {featuredAchievement?.images?.[0] && (
@@ -179,38 +190,73 @@ export default function AchievementsPage() {
             src={featuredAchievement.images[0]}
             alt=""
             aria-hidden="true"
-            className="absolute -top-24 left-1/2 -translate-x-1/2 w-[1200px] h-[680px] object-cover opacity-[0.22] blur-[100px] saturate-150"
+            className="absolute -top-24 left-1/2 -translate-x-1/2 w-[1300px] h-[750px] object-cover opacity-35 blur-[95px] saturate-150"
           />
         )}
-        {/* Overhead Gallery Track-Lighting Cones + Mid/Lower Ambient Pools */}
+
+        {/* Multi-Zone Gallery Track-Lighting & Ambient Washes */}
         <div
           className="absolute inset-0"
           style={{
             background: [
-              "radial-gradient(ellipse 70% 45% at 50% -4%, rgba(245, 158, 11, 0.20), transparent 68%)",
-              "radial-gradient(ellipse 55% 45% at 15% 18%, rgba(0, 255, 200, 0.16), transparent 65%)",
-              "radial-gradient(ellipse 50% 45% at 88% 22%, rgba(123, 47, 255, 0.18), transparent 68%)",
-              "radial-gradient(ellipse 65% 40% at 22% 62%, rgba(0, 212, 255, 0.11), transparent 70%)",
-              "radial-gradient(ellipse 60% 45% at 80% 78%, rgba(123, 47, 255, 0.14), transparent 70%)",
+              "radial-gradient(ellipse 75% 50% at 50% -4%, rgba(245, 158, 11, 0.34), transparent 65%)",
+              "radial-gradient(ellipse 60% 50% at 10% 22%, rgba(0, 255, 200, 0.28), transparent 62%)",
+              "radial-gradient(ellipse 60% 50% at 90% 25%, rgba(123, 47, 255, 0.30), transparent 65%)",
+              "radial-gradient(ellipse 70% 50% at 18% 62%, rgba(0, 212, 255, 0.24), transparent 65%)",
+              "radial-gradient(ellipse 65% 50% at 84% 80%, rgba(245, 158, 11, 0.24), transparent 68%)",
+              "radial-gradient(ellipse 65% 50% at 48% 96%, rgba(123, 47, 255, 0.26), transparent 68%)",
             ].join(", "),
           }}
         />
-        {/* Subtle Architectural Crest & Compass Watermark */}
+
+        {/* Slow Drifting Ambient Light Orbs */}
+        <motion.div
+          animate={{ x: [0, 35, -20, 0], y: [0, -25, 20, 0] }}
+          transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute top-[36%] left-[6%] w-[420px] h-[420px] rounded-full bg-[var(--primary)]/22 blur-[100px]"
+        />
+        <motion.div
+          animate={{ x: [0, -30, 25, 0], y: [0, 30, -20, 0] }}
+          transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute bottom-[10%] right-[8%] w-[460px] h-[460px] rounded-full bg-amber-500/20 blur-[110px]"
+        />
+
+        {/* Full-Viewport Topographic Contour & Architectural Arcs */}
         <svg
-          className="absolute top-16 left-1/2 -translate-x-1/2 w-[780px] h-[780px] opacity-[0.06] text-white"
-          viewBox="0 0 400 400"
+          className="absolute inset-0 w-full h-full opacity-55"
+          viewBox="0 0 1440 900"
+          preserveAspectRatio="xMidYMid slice"
           fill="none"
           aria-hidden="true"
         >
-          <circle cx="200" cy="200" r="170" stroke="currentColor" strokeWidth="0.7" strokeDasharray="4 6" />
-          <circle cx="200" cy="200" r="128" stroke="currentColor" strokeWidth="0.6" />
-          <circle cx="200" cy="200" r="82" stroke="currentColor" strokeWidth="0.5" strokeDasharray="2 5" />
-          <path d="M200 18 L200 382 M18 200 L382 200" stroke="currentColor" strokeWidth="0.5" />
-          <path d="M80 80 L320 320 M320 80 L80 320" stroke="currentColor" strokeWidth="0.35" />
-          <polygon points="200,48 214,186 200,200 186,186" stroke="currentColor" strokeWidth="0.7" />
+          <defs>
+            <linearGradient id="ach-arc-1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#f59e0b" stopOpacity="0.85" />
+              <stop offset="50%" stopColor="#00ffc8" stopOpacity="0.75" />
+              <stop offset="100%" stopColor="#7b2fff" stopOpacity="0.7" />
+            </linearGradient>
+            <linearGradient id="ach-arc-2" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#00ffc8" stopOpacity="0.7" />
+              <stop offset="100%" stopColor="#f59e0b" stopOpacity="0.5" />
+            </linearGradient>
+          </defs>
+
+          {/* Sweeping topographic / architectural elevation curves */}
+          <path d="M-120 180 Q 340 40, 760 210 T 1560 150" stroke="url(#ach-arc-1)" strokeWidth="1.5" />
+          <path d="M-100 250 Q 380 110, 790 275 T 1560 220" stroke="url(#ach-arc-1)" strokeWidth="1.1" strokeDasharray="6 8" />
+          <path d="M-140 520 Q 320 390, 740 540 T 1580 460" stroke="url(#ach-arc-2)" strokeWidth="1.5" />
+          <path d="M-100 600 Q 360 470, 780 620 T 1560 550" stroke="url(#ach-arc-2)" strokeWidth="1.1" strokeDasharray="4 7" />
+          <path d="M-120 800 Q 420 690, 860 820 T 1560 760" stroke="url(#ach-arc-1)" strokeWidth="1.35" />
+
+          {/* Architectural Crest & Compass Rings */}
+          <circle cx="720" cy="360" r="290" stroke="url(#ach-arc-1)" strokeWidth="1.2" strokeDasharray="4 6" />
+          <circle cx="720" cy="360" r="210" stroke="url(#ach-arc-2)" strokeWidth="1" />
+          <circle cx="1180" cy="700" r="220" stroke="url(#ach-arc-1)" strokeWidth="1" strokeDasharray="3 6" />
+          <circle cx="240" cy="720" r="180" stroke="url(#ach-arc-2)" strokeWidth="0.95" />
         </svg>
+
         {/* Fine Film Grain */}
-        <svg className="absolute inset-0 w-full h-full opacity-[0.025]" aria-hidden="true">
+        <svg className="absolute inset-0 w-full h-full opacity-[0.03]" aria-hidden="true">
           <filter id="ach-grain">
             <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" />
           </filter>
@@ -222,7 +268,7 @@ export default function AchievementsPage() {
       <section className="relative pt-32 pb-20 flex flex-col justify-center z-10">
         {/* Subtle Scrolling Achievement Gallery */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-          <div className="absolute inset-0 -rotate-6 scale-110 opacity-15 flex flex-col justify-center gap-6 mix-blend-screen">
+          <div className="absolute inset-0 -rotate-6 scale-110 opacity-40 flex flex-col justify-center gap-6">
             <LogoLoop
               logos={backgroundImages}
               speed={25}
@@ -231,11 +277,11 @@ export default function AchievementsPage() {
               renderItem={(item, key) => (
                 <div
                   key={key}
-                  className="w-[300px] h-[190px] rounded-2xl overflow-hidden border border-white/10"
+                  className="w-[300px] h-[190px] rounded-2xl overflow-hidden border border-white/15"
                 >
                   <img
                     src={item.src}
-                    className="w-full h-full object-cover grayscale opacity-60"
+                    className="w-full h-full object-cover opacity-75"
                     alt=""
                     loading="lazy"
                   />
@@ -1010,6 +1056,7 @@ export default function AchievementsPage() {
           </motion.div>
         )}
       </AnimatePresence>
-    </div>
+      </div>
+    </ClickSpark>
   );
 }
