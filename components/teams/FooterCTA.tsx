@@ -16,7 +16,7 @@ export default function FooterCTA() {
   };
 
   return (
-    <section id="join" className="relative py-32 px-[5vw] overflow-hidden bg-[#071120] border-t border-[rgba(255,255,255,0.05)]">
+    <section id="join" className="relative py-24 px-[5vw] overflow-hidden border-t border-[rgba(255,255,255,0.08)]">
       {/* Background Gradient Mesh */}
       <div className="absolute inset-0 opacity-40 mix-blend-screen pointer-events-none">
         <div className="absolute top-1/2 left-1/4 w-[50vw] h-[50vw] max-w-[600px] max-h-[600px] bg-[#7c3aed] blur-[120px] rounded-full -translate-y-1/2 -translate-x-1/2 opacity-50 animate-pulse" style={{ animationDuration: '4s' }} />

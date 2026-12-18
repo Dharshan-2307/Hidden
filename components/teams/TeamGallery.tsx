@@ -99,7 +99,7 @@ export default function TeamGallery() {
   };
 
   return (
-    <section id="gallery" className="py-24 px-[5vw] bg-[#071120] relative">
+    <section id="gallery" className="py-20 px-[5vw] relative">
       <div className="max-w-7xl mx-auto">
         <div className="mb-12 text-center relative">
           <h2 className="font-display text-4xl md:text-5xl font-bold uppercase tracking-wide text-white mb-4">

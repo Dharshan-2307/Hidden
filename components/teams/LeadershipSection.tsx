@@ -55,20 +55,25 @@ const leadership = [
 
 export default function LeadershipSection() {
   return (
-    <section id="leadership" className="py-24 px-[5vw] bg-[#071120] relative">
+    <section id="leadership" className="py-20 px-[5vw] relative">
       <div className="max-w-7xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-16"
+          transition={{ duration: 0.5 }}
+          className="mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4"
         >
-          <h2 className="font-display text-4xl md:text-5xl font-bold uppercase tracking-wide text-white">
-            Our <span className="text-[#6BE6FF]">Leadership</span>
-          </h2>
-          <p className="font-mono text-sm text-[#B8C7D9] mt-4 uppercase tracking-widest max-w-2xl">
-            The visionary minds guiding ISTE MBU towards technical excellence.
+          <div>
+            <span className="font-mono text-xs uppercase tracking-widest text-[#6BE6FF]">
+              Executive Board
+            </span>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-white mt-1">
+              Chapter Leadership
+            </h2>
+          </div>
+          <p className="text-sm text-[#B8C7D9] max-w-md">
+            Faculty guidance and student leads coordinating every technical initiative.
           </p>
         </motion.div>
 
