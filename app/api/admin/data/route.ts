@@ -23,7 +23,7 @@ export async function GET() {
       .select("key, value");
 
     if (error) {
-      return NextResponse.json({ error: error.message }, { status: 500 });
+      return NextResponse.json({ data: null, offline: true, error: error.message });
     }
 
     const map: Record<string, unknown> = {};
@@ -33,10 +33,11 @@ export async function GET() {
 
     return NextResponse.json({ data: map });
   } catch (err: any) {
-    return NextResponse.json(
-      { error: err?.message || "Failed to load store" },
-      { status: 500 }
-    );
+    return NextResponse.json({
+      data: null,
+      offline: true,
+      error: err?.message || "Failed to load store",
+    });
   }
 }
 
