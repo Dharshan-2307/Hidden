@@ -26,7 +26,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-[#04060f] text-[#d0eee8] selection:bg-amber/30">
         <AdminProvider>
           <Navbar />
-          <main className="flex-grow">
+          <main className="flex-grow relative">
             {children}
           </main>
         </AdminProvider>
