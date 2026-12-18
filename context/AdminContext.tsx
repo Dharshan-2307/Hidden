@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, { createContext, useContext, useState, useEffect, useMemo } from "react";
 
 export type AnnouncementItem = {
   id: number | string;
@@ -13,7 +13,261 @@ export type AnnouncementItem = {
   createdAt: string;
 };
 
+export type MemberTeamType = "core" | "coordinator";
+
+export type IsteMember = {
+  id: number;
+  name: string;
+  rollNo: string;
+  department: string;
+  year: string;
+  mobile: string;
+  email: string;
+  photo: string;
+  linkedin: string;
+  github: string;
+  batch: string;
+  role?: string;
+  teamType?: MemberTeamType;
+  branch?: string;
+};
+
+export type TestimonialItem = {
+  id: number;
+  name: string;
+  description: string;
+  year: string;
+  branch: string;
+  initials: string;
+  gradient: string;
+};
+
+export type ContactMessage = {
+  id: number;
+  name: string;
+  email: string;
+  message: string;
+  createdAt: number;
+  read: boolean;
+};
+
+export type IsteProfile = {
+  chapterName: string;
+  tagline: string;
+  email: string;
+  whatsappCommunityLink: string;
+  instagram: string;
+  linkedin: string;
+};
+
+const DEFAULT_PROFILE: IsteProfile = {
+  chapterName: "ISTE Student Chapter — MBU",
+  tagline: "Learn · Connect · Grow",
+  email: "iste@mbu.asia",
+  whatsappCommunityLink: "https://chat.whatsapp.com/KZNAUM1o7Qw0skVB5LA88T",
+  instagram: "https://www.instagram.com/istechamps_mbu/?hl=en",
+  linkedin: "https://www.linkedin.com/company/iste-svec-mbu/",
+};
+
+const BRANCHES = ["CSE", "ECE", "IT", "AI & ML", "EEE", "MECH", "CIVIL"];
+const DEFAULT_BATCHES = ["2025", "2024"];
+const BASELINE_BATCHES = ["2025", "2024", "2023"];
+
+export function orderBatchYears(batches: string[]) {
+  const unique = [...new Set(batches.map((b) => b.trim()).filter(Boolean))];
+  const baselineSet = new Set(BASELINE_BATCHES);
+  const newer = unique
+    .filter((b) => !baselineSet.has(b) && b.localeCompare("2025") > 0)
+    .sort((a, b) => b.localeCompare(a));
+  const older = unique
+    .filter((b) => !baselineSet.has(b) && b.localeCompare("2023") < 0)
+    .sort((a, b) => b.localeCompare(a));
+  const mid = unique
+    .filter((b) => !baselineSet.has(b) && !newer.includes(b) && !older.includes(b))
+    .sort((a, b) => b.localeCompare(a));
+  return [...newer, ...mid, ...BASELINE_BATCHES, ...older];
+}
+
+export function isCoreTeamRole(role?: string) {
+  if (!role) return false;
+  if (/faculty\s*coordinat/i.test(role)) return true;
+  if (/coordinat/i.test(role)) return false;
+  return /faculty|chair|secretary|treasurer|president|webmaster|core|executive|joint|head|hospitality|logistics|public\s*relations|alumni|innovation|research|workshop|hackathon|membership|operations|sponsorship|media|content|outreach|documentation|technical|design|events/i.test(
+    role
+  );
+}
+
+export function isCoordinatorRole(role?: string) {
+  if (!role) return false;
+  if (/faculty\s*coordinat/i.test(role)) return false;
+  return /coordinat/i.test(role);
+}
+
+export function isCoreMember(m: Pick<IsteMember, "teamType" | "role">) {
+  if (m.teamType === "core") return true;
+  if (m.teamType === "coordinator") return false;
+  return isCoreTeamRole(m.role);
+}
+
+export function isCoordinatorMember(m: Pick<IsteMember, "teamType" | "role">) {
+  if (m.teamType === "coordinator") return true;
+  if (m.teamType === "core") return false;
+  return isCoordinatorRole(m.role);
+}
+
+const CORE_ROLE_POOL = [
+  "Chairperson",
+  "Vice Chairperson",
+  "Secretary",
+  "Webmaster",
+  "Treasurer",
+  "Joint Secretary",
+  "Technical Head",
+  "Design Head",
+  "Events Head",
+  "Media Head",
+] as const;
+
+const COORDINATOR_ROLE_POOL = [
+  "Technical Coordinator",
+  "Events Coordinator",
+  "Design Coordinator",
+  "Social Media Coordinator",
+  "Outreach Coordinator",
+  "Web Coordinator",
+] as const;
+
+const SAMPLE_NAMES = [
+  "Sai Karthik",
+  "Nandini Reddy",
+  "Adithya Varma",
+  "Sahithi Reddy",
+  "Varun Teja",
+  "Ananya Iyer",
+  "Rohit Sharma",
+  "Priya Nair",
+  "Karan Mehta",
+  "Sneha Patel",
+];
+
+const SAMPLE_PHOTOS = [
+  "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=400",
+  "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=400",
+  "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=400",
+  "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=400",
+];
+
+function buildMockMembers(): IsteMember[] {
+  const list: IsteMember[] = [];
+  let id = 1;
+  for (const batch of DEFAULT_BATCHES) {
+    for (let i = 0; i < 10; i++) {
+      const name = SAMPLE_NAMES[i % SAMPLE_NAMES.length];
+      const role = CORE_ROLE_POOL[i % CORE_ROLE_POOL.length];
+      const dept = BRANCHES[i % BRANCHES.length];
+      const displayName = batch === "2024" ? name : `${name} ${batch.slice(2)}`;
+      list.push({
+        id: id++,
+        name: displayName,
+        rollNo: `${batch}C${String(i + 1).padStart(2, "0")}`,
+        department: dept,
+        branch: dept,
+        year: batch === "2025" ? "2nd Year" : "3rd Year",
+        mobile: `98765${String(20000 + i).slice(-5)}`,
+        email: `${displayName.toLowerCase().replace(/[^a-z0-9]+/g, ".")}@iste.mbu`,
+        photo: SAMPLE_PHOTOS[i % SAMPLE_PHOTOS.length],
+        linkedin: "https://linkedin.com",
+        github: "https://github.com",
+        batch,
+        role,
+        teamType: "core",
+      });
+    }
+    for (let i = 0; i < 12; i++) {
+      const name = SAMPLE_NAMES[(i + 3) % SAMPLE_NAMES.length];
+      const role = COORDINATOR_ROLE_POOL[i % COORDINATOR_ROLE_POOL.length];
+      const dept = BRANCHES[i % BRANCHES.length];
+      const displayName = `${name.split(" ")[0]} Coord ${i + 1}`;
+      list.push({
+        id: id++,
+        name: displayName,
+        rollNo: `${batch}X${String(i + 1).padStart(2, "0")}`,
+        department: dept,
+        branch: dept,
+        year: batch === "2025" ? "2nd Year" : "3rd Year",
+        mobile: `98765${String(30000 + i).slice(-5)}`,
+        email: `${displayName.toLowerCase().replace(/[^a-z0-9]+/g, ".")}@iste.mbu`,
+        photo: SAMPLE_PHOTOS[(i + 1) % SAMPLE_PHOTOS.length],
+        linkedin: "https://linkedin.com",
+        github: "https://github.com",
+        batch,
+        role,
+        teamType: "coordinator",
+      });
+    }
+  }
+  return list;
+}
+
+export const MOCK_MEMBERS = buildMockMembers();
+
+const DEFAULT_TESTIMONIALS: TestimonialItem[] = [
+  {
+    id: 1,
+    name: "Sai Karthik",
+    description:
+      "ISTE MBU gave me the hands-on confidence to lead hackathon squads and ship real production projects with peers.",
+    year: "3rd Year",
+    branch: "CSE",
+    initials: "SK",
+    gradient: "from-primary to-[#3b6ef0]",
+  },
+  {
+    id: 2,
+    name: "Nandini Reddy",
+    description:
+      "The workshops and mentorship culture helped me transition from basics to winning national-level competitions.",
+    year: "4th Year",
+    branch: "AI & ML",
+    initials: "NR",
+    gradient: "from-secondary to-[#6030e0]",
+  },
+  {
+    id: 3,
+    name: "Adithya Varma",
+    description:
+      "Collaborating across design, hardware, and web wings taught me how real engineering teams operate.",
+    year: "2nd Year",
+    branch: "ECE",
+    initials: "AV",
+    gradient: "from-[#20c060] to-[#10a040]",
+  },
+];
+
+export function eventDateTime(ev: { date?: string; time?: string }) {
+  if (!ev.date) return NaN;
+  if (ev.date.includes("T")) return new Date(ev.date).getTime();
+  const t = ev.time?.trim() || "00:00";
+  return new Date(`${ev.date}T${t}`).getTime();
+}
+
+export function isEventPast(ev: { date?: string; time?: string; type?: string }) {
+  const ts = eventDateTime(ev);
+  if (Number.isNaN(ts)) return ev.type === "completed";
+  return ts < Date.now();
+}
+
+export function resolveEventType(ev: {
+  date?: string;
+  time?: string;
+  type?: string;
+}): "upcoming" | "completed" {
+  if (ev.type === "completed") return "completed";
+  return isEventPast(ev) ? "completed" : "upcoming";
+}
+
 type AdminContextType = {
+  isHydrated: boolean;
   isAuthenticated: boolean;
   authLoading: boolean;
   login: (pin: string) => Promise<boolean>;
@@ -32,11 +286,14 @@ type AdminContextType = {
   achievements: any[];
   addAchievement: (achievement: any) => void;
   deleteAchievement: (id: number | string) => void;
-  // Teams
+  // Teams & Directory Compatibility
   teams: Record<string, any[]>;
   updateTeam: (teamName: string, data: any) => void;
   addTeamMember: (teamSlug: string, member: any) => void;
   deleteTeamMember: (teamSlug: string, memberId: number | string) => void;
+  members: IsteMember[];
+  batches: string[];
+  memberStats: { total: number; batch2025: number; batch2024: number; byBatch: Record<string, number> };
   // Gallery
   eventGallery: any[];
   addEventPhoto: (photo: any) => void;
@@ -49,6 +306,11 @@ type AdminContextType = {
   resetGalleryHeroSlot: (slotId: string) => void;
   celebrationGallery: any[];
   addCelebrationPhoto: (photo: any) => void;
+  // Profile, Testimonials & Contact Compatibility
+  profile: IsteProfile;
+  testimonials: TestimonialItem[];
+  contactMessages: ContactMessage[];
+  addContactMessage: (item: { name: string; email: string; message: string }) => void;
   // Support Tickets
   supportTickets: any[];
   addSupportTicket: (ticket: any) => void;
@@ -62,22 +324,41 @@ type AdminContextType = {
 const AdminContext = createContext<AdminContextType | undefined>(undefined);
 
 export const AdminProvider = ({ children }: { children: React.ReactNode }) => {
+  const [isHydrated, setIsHydrated] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [authLoading, setAuthLoading] = useState(true);
   const [announcements, setAnnouncements] = useState<AnnouncementItem[]>([]);
   const [events, setEvents] = useState<any[]>([]);
   const [achievements, setAchievements] = useState<any[]>([]);
   const [teams, setTeams] = useState<Record<string, any[]>>({});
+  const [members] = useState<IsteMember[]>(MOCK_MEMBERS);
+  const [batches] = useState<string[]>(orderBatchYears(BASELINE_BATCHES));
   const [eventGallery, setEventGallery] = useState<any[]>([]);
   const [hiddenGalleryIds, setHiddenGalleryIds] = useState<string[]>([]);
   const [galleryHeroOverrides, setGalleryHeroOverrides] = useState<
     Record<string, { src: string; title?: string; caption?: string }>
   >({});
   const [celebrationGallery, setCelebrationGallery] = useState<any[]>([]);
+  const [contactMessages, setContactMessages] = useState<ContactMessage[]>([]);
   const [supportTickets, setSupportTickets] = useState<any[]>([]);
   const [resources, setResources] = useState<any[]>([]);
 
+  const memberStats = useMemo(() => {
+    const byBatch: Record<string, number> = {};
+    for (const m of members) {
+      byBatch[m.batch] = (byBatch[m.batch] || 0) + 1;
+    }
+    return {
+      total: members.length,
+      batch2025: byBatch["2025"] || 0,
+      batch2024: byBatch["2024"] || 0,
+      byBatch,
+    };
+  }, [members]);
+
   useEffect(() => {
+    setIsHydrated(true);
+
     // 1. Check server session cookie
     fetch("/api/admin/auth")
       .then((r) => r.json())
@@ -150,9 +431,7 @@ export const AdminProvider = ({ children }: { children: React.ReactNode }) => {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ key, value: data }),
-    }).catch(() => {
-      // Network error handled gracefully
-    });
+    }).catch(() => { });
   };
 
   const login = async (pin: string): Promise<boolean> => {
@@ -173,7 +452,7 @@ export const AdminProvider = ({ children }: { children: React.ReactNode }) => {
   };
 
   const logout = async () => {
-    await fetch("/api/admin/auth", { method: "DELETE" }).catch(() => {});
+    await fetch("/api/admin/auth", { method: "DELETE" }).catch(() => { });
     setIsAuthenticated(false);
   };
 
@@ -332,6 +611,23 @@ export const AdminProvider = ({ children }: { children: React.ReactNode }) => {
     save("iste_celebration_gallery", updated);
   };
 
+  // Contact Messages (routes to support tickets in Supabase too)
+  const addContactMessage = (item: { name: string; email: string; message: string }) => {
+    const msg: ContactMessage = {
+      ...item,
+      id: Date.now(),
+      createdAt: Date.now(),
+      read: false,
+    };
+    setContactMessages((prev) => [msg, ...prev]);
+    addSupportTicket({
+      name: item.name,
+      email: item.email,
+      subject: `[CONTACT] ${item.name}`,
+      message: item.message,
+    });
+  };
+
   // Support Tickets (public submission)
   const addSupportTicket = (ticket: any) => {
     const updated = [{ ...ticket, id: Date.now() }, ...supportTickets];
@@ -340,7 +636,7 @@ export const AdminProvider = ({ children }: { children: React.ReactNode }) => {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ ticket }),
-    }).catch(() => {});
+    }).catch(() => { });
   };
 
   const deleteSupportTicket = (id: number | string) => {
@@ -365,6 +661,7 @@ export const AdminProvider = ({ children }: { children: React.ReactNode }) => {
   return (
     <AdminContext.Provider
       value={{
+        isHydrated,
         isAuthenticated,
         authLoading,
         login,
@@ -384,6 +681,9 @@ export const AdminProvider = ({ children }: { children: React.ReactNode }) => {
         updateTeam,
         addTeamMember,
         deleteTeamMember,
+        members,
+        batches,
+        memberStats,
         eventGallery,
         addEventPhoto,
         deleteEventPhoto,
@@ -395,6 +695,10 @@ export const AdminProvider = ({ children }: { children: React.ReactNode }) => {
         resetGalleryHeroSlot,
         celebrationGallery,
         addCelebrationPhoto,
+        profile: DEFAULT_PROFILE,
+        testimonials: DEFAULT_TESTIMONIALS,
+        contactMessages,
+        addContactMessage,
         supportTickets,
         addSupportTicket,
         deleteSupportTicket,
