@@ -41,7 +41,7 @@ export default function LoadingScreen() {
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="flex gap-4 font-mono text-xs md:text-sm tracking-[4px] uppercase text-[#6BE6FF]"
+            className="flex gap-4 font-sans text-xs md:text-sm tracking-[4px] uppercase text-[#6BE6FF]"
           >
             <span>Innovate</span>
             <span>•</span>
