@@ -370,7 +370,7 @@ export default function EventsPage() {
 
       {/* Floating Admin Button */}
       <Link href="/admin" className="fixed top-24 right-4 md:top-28 md:right-8 z-[60] group cursor-pointer">
-        <button className="cursor-pointer bg-[var(--bg2)] px-4 py-2 md:px-5 md:py-2.5 rounded-full font-mono text-[var(--primary)] text-xs tracking-wider border border-[var(--border)] shadow-[var(--glow)] group-hover:bg-[var(--primary)] group-hover:text-black group-hover:shadow-[0_0_25px_rgba(0,255,200,0.6)] transition-all uppercase font-bold flex items-center gap-2 backdrop-blur-md">
+        <button className="cursor-pointer bg-[var(--bg2)] px-4 py-2 md:px-5 md:py-2.5 rounded-full font-sans text-[var(--primary)] text-xs tracking-wider border border-[var(--border)] shadow-[var(--glow)] group-hover:bg-[var(--primary)] group-hover:text-black group-hover:shadow-[0_0_25px_rgba(0,255,200,0.6)] transition-all uppercase font-bold flex items-center gap-2 backdrop-blur-md">
           <span className="w-2 h-2 rounded-full bg-[var(--primary)] group-hover:bg-black animate-pulse" />
           <span>Release Event</span>
         </button>
@@ -383,7 +383,7 @@ export default function EventsPage() {
           
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--surface)] border border-[var(--border)] mb-6 backdrop-blur-md">
             <Radio className="text-[var(--primary)] animate-pulse" size={14} />
-            <span className="font-mono text-xs uppercase tracking-widest text-[var(--text)]">
+            <span className="font-sans text-xs uppercase tracking-widest text-[var(--text)]">
               ISTE Technical Programs &amp; Symposiums
             </span>
           </div>
@@ -416,14 +416,14 @@ export default function EventsPage() {
           {nextEvent && (
             <div className="w-full max-w-2xl bg-[var(--bg2)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 shadow-[0_0_30px_rgba(0,255,200,0.06)] backdrop-blur-md flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="text-center sm:text-left">
-                <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--primary)] flex items-center justify-center sm:justify-start gap-1.5 font-bold mb-0.5">
+                <span className="font-sans text-[11px] uppercase tracking-wider text-[var(--primary)] flex items-center justify-center sm:justify-start gap-1.5 font-bold mb-0.5">
                   <Clock size={13} /> Next Mission Countdown
                 </span>
                 <p className="text-sm font-semibold text-white line-clamp-1">{nextEvent.name}</p>
               </div>
 
               {/* Digital countdown cells */}
-              <div className="flex items-center gap-2 sm:gap-3 font-mono" suppressHydrationWarning>
+              <div className="flex items-center gap-2 sm:gap-3 font-sans" suppressHydrationWarning>
                 {[
                   { label: "DAYS", value: isMounted ? timeLeft.days : 0 },
                   { label: "HOURS", value: isMounted ? String(timeLeft.hours).padStart(2, "0") : "00" },
@@ -465,7 +465,7 @@ export default function EventsPage() {
                     <CountUp end={stat.end} duration={2.5} separator="," />
                     {stat.suffix}
                   </div>
-                  <div className="text-xs text-[var(--muted)] font-mono uppercase tracking-wider">{stat.label}</div>
+                  <div className="text-xs text-[var(--muted)] font-sans uppercase tracking-wider">{stat.label}</div>
                 </div>
               </div>
             );
@@ -482,7 +482,7 @@ export default function EventsPage() {
                 setActiveView("upcoming");
                 setSelectedCategory("All");
               }}
-              className={`px-5 py-2.5 rounded-full font-mono text-xs sm:text-sm uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer flex items-center gap-2 ${
+              className={`px-5 py-2.5 rounded-full font-sans text-xs sm:text-sm uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer flex items-center gap-2 ${
                 activeView === "upcoming"
                   ? "bg-[var(--primary)] text-black font-bold shadow-[var(--glow)]"
                   : "text-gray-400 hover:text-white"
@@ -496,7 +496,7 @@ export default function EventsPage() {
                 setActiveView("completed");
                 setSelectedCategory("All");
               }}
-              className={`px-5 py-2.5 rounded-full font-mono text-xs sm:text-sm uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer flex items-center gap-2 ${
+              className={`px-5 py-2.5 rounded-full font-sans text-xs sm:text-sm uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer flex items-center gap-2 ${
                 activeView === "completed"
                   ? "bg-[var(--secondary)] text-white font-bold shadow-[0_0_20px_rgba(123,47,255,0.4)]"
                   : "text-gray-400 hover:text-white"
@@ -514,7 +514,7 @@ export default function EventsPage() {
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3.5 py-1.5 rounded-full font-mono text-xs uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer border ${
+                className={`px-3.5 py-1.5 rounded-full font-sans text-xs uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer border ${
                   selectedCategory === cat
                     ? "bg-white/15 border-white/40 text-white font-bold"
                     : "bg-white/[0.03] border-white/10 text-gray-400 hover:text-white hover:border-white/25"
@@ -539,7 +539,7 @@ export default function EventsPage() {
               {/* FEATURED / SPOTLIGHT EVENT CARD */}
               {nextEvent && (selectedCategory === "All" || nextEvent.category === selectedCategory) && (
                 <div className="mb-10">
-                  <div className="text-xs font-mono uppercase tracking-widest text-[var(--primary)] mb-3 flex items-center gap-2">
+                  <div className="text-xs font-sans uppercase tracking-widest text-[var(--primary)] mb-3 flex items-center gap-2">
                     <Sparkles size={14} />
                     <span>Featured Flagship Mission</span>
                   </div>
@@ -560,11 +560,11 @@ export default function EventsPage() {
                       <div>
                         {/* Badges */}
                         <div className="flex flex-wrap items-center gap-2.5 mb-4">
-                          <span className="px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-[var(--primary)] text-black">
+                          <span className="px-3 py-1 rounded-full text-xs font-sans font-bold uppercase tracking-wider bg-[var(--primary)] text-black">
                             {nextEvent.category || "Flagship"}
                           </span>
                           {nextEvent.statBadge && (
-                            <span className="px-3 py-1 rounded-full text-xs font-mono font-semibold uppercase tracking-wider bg-white/10 text-white border border-white/15 backdrop-blur-md">
+                            <span className="px-3 py-1 rounded-full text-xs font-sans font-semibold uppercase tracking-wider bg-white/10 text-white border border-white/15 backdrop-blur-md">
                               {nextEvent.statBadge}
                             </span>
                           )}
@@ -578,7 +578,7 @@ export default function EventsPage() {
                           {nextEvent.description}
                         </p>
 
-                        <div className="flex flex-wrap gap-4 text-xs sm:text-sm font-mono text-[var(--text)] mb-6">
+                        <div className="flex flex-wrap gap-4 text-xs sm:text-sm font-sans text-[var(--text)] mb-6">
                           <span className="flex items-center gap-1.5" suppressHydrationWarning>
                             <Calendar size={14} className="text-[var(--primary)]" />
                             {formatDateTime(nextEvent.date)}
@@ -595,7 +595,7 @@ export default function EventsPage() {
                             {nextEvent.highlights.map((h: string, idx: number) => (
                               <span
                                 key={idx}
-                                className="text-xs px-2.5 py-1 rounded-md bg-black/40 border border-white/10 text-gray-300 font-mono"
+                                className="text-xs px-2.5 py-1 rounded-md bg-black/40 border border-white/10 text-gray-300 font-sans"
                               >
                                 ✓ {h}
                               </span>
@@ -611,7 +611,7 @@ export default function EventsPage() {
                             href={nextEvent.formLink}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="px-6 py-3 rounded-xl bg-[var(--primary)] hover:bg-[var(--primary)]/90 text-black font-bold font-mono text-xs uppercase tracking-wider transition-all flex items-center gap-2 shadow-[var(--glow)] hover:scale-[1.02] cursor-pointer"
+                            className="px-6 py-3 rounded-xl bg-[var(--primary)] hover:bg-[var(--primary)]/90 text-black font-bold font-sans text-xs uppercase tracking-wider transition-all flex items-center gap-2 shadow-[var(--glow)] hover:scale-[1.02] cursor-pointer"
                           >
                             <span>Register Now</span>
                             <ExternalLink size={15} />
@@ -620,7 +620,7 @@ export default function EventsPage() {
 
                         <button
                           onClick={() => setSelectedEvent(nextEvent)}
-                          className="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-mono text-xs uppercase tracking-wider border border-white/15 transition-all flex items-center gap-2 cursor-pointer"
+                          className="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-sans text-xs uppercase tracking-wider border border-white/15 transition-all flex items-center gap-2 cursor-pointer"
                         >
                           <span>Full Brief &amp; Schedule</span>
                           <ChevronRight size={15} />
@@ -633,7 +633,7 @@ export default function EventsPage() {
 
               {/* REMAINING UPCOMING MISSIONS GRID */}
               <div>
-                <div className="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-4">
+                <div className="text-xs font-sans uppercase tracking-widest text-[var(--muted)] mb-4">
                   All Scheduled Sessions ({filteredRemainingUpcoming.length})
                 </div>
 
@@ -653,7 +653,7 @@ export default function EventsPage() {
                           />
                           <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg2)] via-transparent to-transparent" />
                           <div className="absolute top-3 left-3">
-                            <span className="px-2.5 py-1 rounded-md text-[11px] font-mono font-bold uppercase tracking-wider bg-black/80 text-[var(--primary)] border border-white/10 backdrop-blur-md">
+                            <span className="px-2.5 py-1 rounded-md text-[11px] font-sans font-bold uppercase tracking-wider bg-black/80 text-[var(--primary)] border border-white/10 backdrop-blur-md">
                               {ev.category || "Upcoming"}
                             </span>
                           </div>
@@ -670,7 +670,7 @@ export default function EventsPage() {
                           </div>
 
                           <div>
-                            <div className="flex flex-col gap-1.5 text-xs font-mono text-[var(--text)] pt-3 border-t border-white/10 mb-4">
+                            <div className="flex flex-col gap-1.5 text-xs font-sans text-[var(--text)] pt-3 border-t border-white/10 mb-4">
                               <span className="flex items-center gap-1.5" suppressHydrationWarning>
                                 <Calendar size={13} className="text-[var(--primary)]" />
                                 {formatDate(ev.date)}
@@ -681,7 +681,7 @@ export default function EventsPage() {
                               </span>
                             </div>
 
-                            <div className="flex items-center justify-between text-xs font-mono">
+                            <div className="flex items-center justify-between text-xs font-sans">
                               <span className="text-[var(--primary)] group-hover:translate-x-1 transition-transform inline-flex items-center gap-1 font-bold">
                                 View Details <ArrowRight size={13} />
                               </span>
@@ -704,7 +704,7 @@ export default function EventsPage() {
               {/* TERMINAL CALLOUT: "THAT'S ALL FOR NOW" */}
               <div className="mt-14 p-6 sm:p-8 rounded-2xl border border-dashed border-white/20 bg-white/[0.02] backdrop-blur-sm flex flex-col sm:flex-row items-center justify-between gap-6 hover:border-[var(--secondary)]/50 transition-all">
                 <div className="text-center sm:text-left">
-                  <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-gray-400 mb-1">
+                  <div className="inline-flex items-center gap-2 text-xs font-sans uppercase tracking-widest text-gray-400 mb-1">
                     <span className="w-2 h-2 rounded-full bg-[var(--primary)] animate-pulse" />
                     <span>Status: End of Live Roster</span>
                   </div>
@@ -722,7 +722,7 @@ export default function EventsPage() {
                     setSelectedCategory("All");
                     window.scrollTo({ top: 380, behavior: "smooth" });
                   }}
-                  className="group px-6 py-3 rounded-full bg-[var(--secondary)]/20 hover:bg-[var(--secondary)] border border-[var(--secondary)] text-white font-mono text-xs uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer flex items-center gap-2 shadow-[0_0_20px_rgba(123,47,255,0.25)] hover:shadow-[0_0_30px_rgba(123,47,255,0.5)]"
+                  className="group px-6 py-3 rounded-full bg-[var(--secondary)]/20 hover:bg-[var(--secondary)] border border-[var(--secondary)] text-white font-sans text-xs uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer flex items-center gap-2 shadow-[0_0_20px_rgba(123,47,255,0.25)] hover:shadow-[0_0_30px_rgba(123,47,255,0.5)]"
                 >
                   <span>Explore Past Mission Logs</span>
                   <ArrowRight size={14} className="group-hover:translate-x-1.5 transition-transform text-[var(--primary)]" />
@@ -740,7 +740,7 @@ export default function EventsPage() {
             >
               <div className="max-w-4xl mx-auto">
                 <div className="text-center mb-12">
-                  <span className="font-mono text-xs uppercase tracking-widest text-[var(--secondary)] font-bold">
+                  <span className="font-sans text-xs uppercase tracking-widest text-[var(--secondary)] font-bold">
                     Chronological Archive
                   </span>
                   <h2 className="text-3xl sm:text-4xl font-display font-black text-white mt-1 uppercase">
@@ -759,7 +759,7 @@ export default function EventsPage() {
                         {/* Timeline Node & Year Tag */}
                         <div className="absolute -left-[31px] sm:-left-[39px] top-1.5 w-4 h-4 rounded-full bg-[var(--bg)] border-2 border-[var(--secondary)] group-hover:border-[var(--primary)] group-hover:scale-125 transition-all shadow-[0_0_12px_rgba(123,47,255,0.6)]" />
 
-                        <div className="hidden sm:block absolute -left-36 md:-left-44 top-0 text-right pr-6 w-32 font-mono">
+                        <div className="hidden sm:block absolute -left-36 md:-left-44 top-0 text-right pr-6 w-32 font-sans">
                           <span className="text-xs text-[var(--secondary)] font-bold block">{ev.year || "2024"}</span>
                           <span className="text-[11px] text-gray-400 block" suppressHydrationWarning>
                             {formatDate(ev.date)}
@@ -781,11 +781,11 @@ export default function EventsPage() {
                             </div>
                             <div>
                               <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                                <span className="px-2 py-0.5 rounded text-[10px] font-mono uppercase tracking-wider bg-[var(--secondary)]/20 text-purple-300 border border-[var(--secondary)]/30 font-bold">
+                                <span className="px-2 py-0.5 rounded text-[10px] font-sans uppercase tracking-wider bg-[var(--secondary)]/20 text-purple-300 border border-[var(--secondary)]/30 font-bold">
                                   {ev.category || "Completed"}
                                 </span>
                                 {ev.statBadge && (
-                                  <span className="px-2 py-0.5 rounded text-[10px] font-mono uppercase tracking-wider bg-[var(--primary)]/10 text-[var(--primary)] border border-[var(--primary)]/20">
+                                  <span className="px-2 py-0.5 rounded text-[10px] font-sans uppercase tracking-wider bg-[var(--primary)]/10 text-[var(--primary)] border border-[var(--primary)]/20">
                                     {ev.statBadge}
                                   </span>
                                 )}
@@ -799,7 +799,7 @@ export default function EventsPage() {
                             </div>
                           </div>
 
-                          <div className="flex items-center gap-2 font-mono text-xs text-[var(--primary)] font-bold whitespace-nowrap self-end md:self-center">
+                          <div className="flex items-center gap-2 font-sans text-xs text-[var(--primary)] font-bold whitespace-nowrap self-end md:self-center">
                             <span>Open Log</span>
                             <ChevronRight size={15} className="group-hover:translate-x-1 transition-transform" />
                           </div>
@@ -825,7 +825,7 @@ export default function EventsPage() {
           <div className="flex flex-wrap items-center gap-3">
             <button
               onClick={() => setIsFeedbackOpen(true)}
-              className="px-4 py-2.5 rounded-full bg-[var(--bg2)] border border-[var(--border)] text-xs font-mono text-white hover:border-[var(--primary)] hover:text-[var(--primary)] transition-all cursor-pointer flex items-center gap-2"
+              className="px-4 py-2.5 rounded-full bg-[var(--bg2)] border border-[var(--border)] text-xs font-sans text-white hover:border-[var(--primary)] hover:text-[var(--primary)] transition-all cursor-pointer flex items-center gap-2"
             >
               <MessageSquare size={14} className="text-[var(--primary)]" />
               <span>Share Feedback</span>
@@ -898,7 +898,7 @@ export default function EventsPage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-[var(--bg2)] via-transparent to-transparent opacity-80" />
                 <div className="absolute bottom-4 left-4">
-                  <span className="px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-[var(--primary)] text-black">
+                  <span className="px-3 py-1 rounded-full text-xs font-sans font-bold uppercase tracking-wider bg-[var(--primary)] text-black">
                     {selectedEvent.category || "Mission"}
                   </span>
                 </div>
@@ -911,7 +911,7 @@ export default function EventsPage() {
                     {selectedEvent.name}
                   </h2>
 
-                  <div className="flex flex-wrap gap-4 text-xs font-mono text-[var(--primary)] mb-5">
+                  <div className="flex flex-wrap gap-4 text-xs font-sans text-[var(--primary)] mb-5">
                     <span className="flex items-center gap-1.5" suppressHydrationWarning>
                       <Calendar size={14} />
                       {formatDateTime(selectedEvent.date)}
@@ -928,14 +928,14 @@ export default function EventsPage() {
 
                   {selectedEvent.highlights && selectedEvent.highlights.length > 0 && (
                     <div className="mb-6">
-                      <h4 className="text-[11px] font-mono text-gray-400 uppercase tracking-widest mb-2.5">
+                      <h4 className="text-[11px] font-sans text-gray-400 uppercase tracking-widest mb-2.5">
                         Key Features &amp; Stats
                       </h4>
                       <ul className="flex flex-wrap gap-2">
                         {selectedEvent.highlights.map((h: string, idx: number) => (
                           <li
                             key={idx}
-                            className="text-xs px-3 py-1 rounded-md bg-white/[0.04] border border-white/10 text-gray-200 font-mono flex items-center gap-1.5"
+                            className="text-xs px-3 py-1 rounded-md bg-white/[0.04] border border-white/10 text-gray-200 font-sans flex items-center gap-1.5"
                           >
                             <CheckCircle2 size={12} className="text-[var(--primary)]" />
                             <span>{h}</span>
@@ -952,20 +952,20 @@ export default function EventsPage() {
                       href={selectedEvent.formLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[var(--primary)] hover:bg-[var(--primary)]/90 text-black font-bold font-mono text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-[var(--glow)] cursor-pointer"
+                      className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[var(--primary)] hover:bg-[var(--primary)]/90 text-black font-bold font-sans text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-[var(--glow)] cursor-pointer"
                     >
                       <span>Register Online</span>
                       <ExternalLink size={15} />
                     </a>
                   ) : (
-                    <span className="text-xs font-mono text-gray-400">
+                    <span className="text-xs font-sans text-gray-400">
                       Archive Record · Status: Completed
                     </span>
                   )}
 
                   <button
                     onClick={() => setSelectedEvent(null)}
-                    className="px-4 py-2 rounded-xl text-xs font-mono text-gray-400 hover:text-white transition-colors cursor-pointer"
+                    className="px-4 py-2 rounded-xl text-xs font-sans text-gray-400 hover:text-white transition-colors cursor-pointer"
                   >
                     Close
                   </button>
@@ -1011,7 +1011,7 @@ export default function EventsPage() {
 
               <form onSubmit={handleFeedbackSubmit} className="flex flex-col gap-4">
                 <div>
-                  <label className="block text-xs font-mono text-gray-400 mb-1">Your Name</label>
+                  <label className="block text-xs font-sans text-gray-400 mb-1">Your Name</label>
                   <input
                     type="text"
                     required
@@ -1022,7 +1022,7 @@ export default function EventsPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-mono text-gray-400 mb-1">Email</label>
+                  <label className="block text-xs font-sans text-gray-400 mb-1">Email</label>
                   <input
                     type="email"
                     required
@@ -1033,7 +1033,7 @@ export default function EventsPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-mono text-gray-400 mb-1">Idea or Suggestion</label>
+                  <label className="block text-xs font-sans text-gray-400 mb-1">Idea or Suggestion</label>
                   <textarea
                     required
                     value={feedbackData.feedback}
@@ -1045,7 +1045,7 @@ export default function EventsPage() {
 
                 <button
                   type="submit"
-                  className="mt-2 bg-[var(--primary)] text-black font-bold font-mono text-xs uppercase tracking-wider py-3 rounded-lg hover:shadow-[var(--glow)] transition-all cursor-pointer"
+                  className="mt-2 bg-[var(--primary)] text-black font-bold font-sans text-xs uppercase tracking-wider py-3 rounded-lg hover:shadow-[var(--glow)] transition-all cursor-pointer"
                 >
                   Submit Suggestion
                 </button>
