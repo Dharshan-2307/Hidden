@@ -12,7 +12,7 @@
    • Responsive design & subtle Web Audio paper rustle/shutter sounds
    ═══════════════════════════════════════════════════════════════════════ */
 
-import { useState, useMemo, useEffect, useCallback } from "react";
+import { useState, useMemo, useEffect, useCallback, useRef } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAdmin } from "@/context/AdminContext";
@@ -36,6 +36,8 @@ import {
   X,
   RotateCw,
   Search,
+  Lightbulb,
+  Film,
 } from "lucide-react";
 import "./PolaroidWall.css";
 
@@ -239,6 +241,36 @@ export default function PolaroidWall() {
     setVisibleCount(20);
   }, [activeCategory, searchQuery]);
 
+  /* ── Darkroom developing: prints start as negatives and develop once in view ── */
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [safelight, setSafelight] = useState(false);
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const frames = Array.from(
+      root.querySelectorAll<HTMLElement>(".pw-photo-frame:not(.is-developed), .pw-clothesline-img-wrap:not(.is-developed)")
+    );
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !("IntersectionObserver" in window)) {
+      frames.forEach((f) => f.classList.add("is-developed"));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          const el = e.target as HTMLElement;
+          el.style.setProperty("--dev-delay", `${Math.round(Math.random() * 450)}ms`);
+          el.classList.add("is-developed");
+          io.unobserve(el);
+        });
+      },
+      { threshold: 0.35 }
+    );
+    frames.forEach((f) => io.observe(f));
+    return () => io.disconnect();
+  });
+
   /* ── Flatten all photos for Free Pinboard view ─────────────── */
   const allPhotos: FlattenedPhoto[] = useMemo(() => {
     const list: FlattenedPhoto[] = [];
@@ -426,7 +458,7 @@ export default function PolaroidWall() {
   const bgMosaicPhotos: string[] = [];
 
   return (
-    <div className="pw-root">
+    <div ref={rootRef} className={`pw-root ${safelight ? "pw-safelight" : ""}`}>
       {/* ─── Solution 1: Faint Defocused Background Photo Mosaic ─── */}
       <div className="pw-bg-mosaic-container" aria-hidden="true">
         <div className="pw-bg-mosaic-grid">
@@ -599,6 +631,17 @@ export default function PolaroidWall() {
               Re-pin
             </button>
 
+            {/* Darkroom safelight */}
+            <button
+              className={`pw-safelight-btn ${safelight ? "active" : ""}`}
+              onClick={() => setSafelight((s) => !s)}
+              aria-pressed={safelight}
+              title={safelight ? "Turn the room lights back on" : "Switch to darkroom safelight"}
+            >
+              <Lightbulb size={14} />
+              Safelight
+            </button>
+
             {/* Sound Toggle */}
             <button
               className={`pw-sound-btn ${soundEnabled ? "active" : ""}`}
@@ -622,7 +665,7 @@ export default function PolaroidWall() {
       {/* ─── MAIN STAGE / BOARD CONTENT ─── */}
       <main className="pw-stage">
         {displayedPhotos.length === 0 ? (
-          <div className="text-center py-24 text-gray-400 font-mono">
+          <div className="text-center py-24 text-gray-400 font-sans">
             No memories match your filter criteria. Try resetting the category!
           </div>
         ) : viewMode === "scatter" ? (
@@ -711,7 +754,7 @@ export default function PolaroidWall() {
                   if (soundEnabled) playPaperRustle();
                   setVisibleCount((prev) => prev + 20);
                 }}
-                className="px-8 py-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white font-mono text-xs uppercase tracking-[0.2em] transition-all hover:scale-105 active:scale-95 shadow-lg flex items-center gap-2 cursor-pointer"
+                className="px-8 py-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white font-sans text-xs uppercase tracking-[0.2em] transition-all hover:scale-105 active:scale-95 shadow-lg flex items-center gap-2 cursor-pointer"
               >
                 <span>Load More Memories ({displayedPhotos.length - visibleCount} remaining)</span>
                 <span>↓</span>
@@ -750,6 +793,9 @@ export default function PolaroidWall() {
                           <span>{event.title}</span>
                         </h3>
                         <p>&ldquo;{event.tagline}&rdquo;</p>
+                        <Link href={`/gallery/events/${event.id}`} className="pw-contact-link">
+                          <Film size={13} /> Open contact sheet →
+                        </Link>
                       </div>
 
                       <div className="pw-event-header-stats">
@@ -935,7 +981,7 @@ export default function PolaroidWall() {
                         if (soundEnabled) playPaperRustle();
                         setIsFlipped(true);
                       }}
-                      className="text-xs font-mono text-gray-500 hover:text-black flex items-center gap-1.5 transition-colors cursor-pointer"
+                      className="text-xs font-sans text-gray-500 hover:text-black flex items-center gap-1.5 transition-colors cursor-pointer"
                     >
                       <RotateCw size={12} />
                       Flip to read back notes
@@ -947,10 +993,10 @@ export default function PolaroidWall() {
                 <div className="py-6 px-4 min-h-[380px] flex flex-col justify-between text-gray-800">
                   <div className="space-y-4">
                     <div className="flex justify-between items-center border-b border-gray-300 pb-2">
-                      <span className="font-mono text-xs uppercase tracking-widest text-red-600 font-bold">
+                      <span className="font-sans text-xs uppercase tracking-widest text-red-600 font-bold">
                         ✦ ISTE STUDENT CHAPTER ARCHIVES
                       </span>
-                      <span className="font-mono text-xs text-gray-500">
+                      <span className="font-sans text-xs text-gray-500">
                         EXP NO. #{selectedPhotoIndex !== null ? selectedPhotoIndex + 1 : 1}
                       </span>
                     </div>
@@ -959,12 +1005,12 @@ export default function PolaroidWall() {
                       <h4 className="text-xl font-bold font-sans text-gray-900">
                         {currentModalPhoto.eventTitle}
                       </h4>
-                      <p className="font-serif italic text-sm text-gray-600 mt-1">
+                      <p className="font-sans italic text-sm text-gray-600 mt-1">
                         &ldquo;{currentModalPhoto.tagline}&rdquo;
                       </p>
                     </div>
 
-                    <div className="bg-amber-50/70 p-4 rounded border border-amber-200/60 font-mono text-xs text-gray-700 leading-relaxed space-y-2">
+                    <div className="bg-amber-50/70 p-4 rounded border border-amber-200/60 font-sans text-xs text-gray-700 leading-relaxed space-y-2">
                       <p>
                         <strong>Memory Note:</strong> {currentModalPhoto.note || `${currentModalPhoto.caption}. Captured during ${currentModalPhoto.eventTitle} organized by ISTE SVEC / MBU Chapter.`}
                       </p>
@@ -974,7 +1020,7 @@ export default function PolaroidWall() {
                     </div>
                   </div>
 
-                  <div className="pt-6 border-t border-gray-200 flex items-center justify-between text-xs font-mono text-gray-400">
+                  <div className="pt-6 border-t border-gray-200 flex items-center justify-between text-xs font-sans text-gray-400">
                     <span>GENUINE KODAK PROFESSIONAL PAPER</span>
                     <button
                       type="button"
