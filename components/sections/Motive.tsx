@@ -28,7 +28,7 @@ export default function Motive() {
         viewport={{ once: true, margin: "-100px" }}
         transition={{ duration: 0.9 }}
       >
-        <span className="font-mono text-[0.6rem] tracking-[5px] text-amber mb-3 block uppercase">
+        <span className="font-sans text-[0.6rem] tracking-[5px] text-amber mb-3 block uppercase">
           // 02 — Purpose
         </span>
         <h2 className="font-display text-[clamp(2.5rem,5vw,5rem)] tracking-[2px] uppercase leading-none text-paper">
@@ -52,11 +52,11 @@ export default function Motive() {
             <BorderGlow glowColor="232 160 32" className="!p-0 w-full h-full">
               <SpotlightCard spotlightColor="rgba(232, 160, 32, 0.15)" className="p-7 border border-border rounded-[4px] relative overflow-hidden transition-colors duration-300 hover:border-amber/50 group w-full h-full">
                 <div className="absolute top-0 left-0 w-[3px] h-full bg-amber" />
-                <span className="font-mono text-[0.6rem] tracking-[4px] text-amber mb-3 block uppercase">
+                <span className="font-sans text-[0.6rem] tracking-[4px] text-amber mb-3 block uppercase">
                   🔭 Vision
                 </span>
                 <p className="text-[0.95rem] leading-[1.7] text-paper/70">
-                  <em className="text-paper italic font-serif">
+                  <em className="text-paper italic font-sans">
                     "To create technically skilled and innovative students capable of
                     solving real-world challenges."
                   </em>
@@ -66,11 +66,11 @@ export default function Motive() {
             <BorderGlow glowColor="232 160 32" className="!p-0 w-full h-full">
               <SpotlightCard spotlightColor="rgba(232, 160, 32, 0.15)" className="p-7 border border-border rounded-[4px] relative overflow-hidden transition-colors duration-300 hover:border-amber/50 group w-full h-full">
                 <div className="absolute top-0 left-0 w-[3px] h-full bg-amber" />
-                <span className="font-mono text-[0.6rem] tracking-[4px] text-amber mb-3 block uppercase">
+                <span className="font-sans text-[0.6rem] tracking-[4px] text-amber mb-3 block uppercase">
                   🎯 Mission
                 </span>
                 <p className="text-[0.95rem] leading-[1.7] text-paper/70">
-                  <em className="text-paper italic font-serif">
+                  <em className="text-paper italic font-sans">
                     "To provide opportunities for learning, leadership, teamwork, and
                     technical growth through events and activities."
                   </em>
@@ -87,7 +87,7 @@ export default function Motive() {
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.9 }}
         >
-          <span className="font-mono text-[0.6rem] tracking-[5px] text-amber mb-5 block uppercase">
+          <span className="font-sans text-[0.6rem] tracking-[5px] text-amber mb-5 block uppercase">
             Objectives
           </span>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
