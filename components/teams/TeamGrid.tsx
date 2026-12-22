@@ -195,7 +195,7 @@ export default function TeamGrid() {
                 setSearchQuery("");
                 setActiveFilter("All Teams");
               }}
-              className="mt-6 text-[#6BE6FF] hover:underline font-mono text-sm uppercase tracking-widest"
+              className="mt-6 text-[#6BE6FF] hover:underline font-sans text-sm uppercase tracking-widest"
             >
               Clear Filters
             </button>
