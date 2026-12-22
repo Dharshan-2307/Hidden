@@ -51,7 +51,7 @@ export default function TeamAchievements() {
           transition={{ duration: 0.6 }}
           className="text-center md:text-left mb-16"
         >
-          <span className="font-mono text-xs tracking-[4px] uppercase text-[#f59e0b] font-bold mb-2 block">
+          <span className="font-sans text-xs tracking-[4px] uppercase text-[#f59e0b] font-bold mb-2 block">
             Milestones
           </span>
           <h2 className="font-display text-4xl md:text-5xl font-bold uppercase tracking-wide text-white">
@@ -77,7 +77,7 @@ export default function TeamAchievements() {
                   style={{ backgroundColor: ach.color }}
                 />
 
-                <h3 className="font-mono text-sm tracking-[2px] uppercase text-[#B8C7D9] mb-4">
+                <h3 className="font-sans text-sm tracking-[2px] uppercase text-[#B8C7D9] mb-4">
                   {ach.team}
                 </h3>
 
