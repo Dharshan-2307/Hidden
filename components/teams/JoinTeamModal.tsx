@@ -74,14 +74,14 @@ export default function JoinTeamModal() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md"
+        className="fixed inset-0 z-[200] flex items-center justify-center px-4 pb-4 pt-[104px] bg-black/80 backdrop-blur-md"
         onClick={close}
       >
         <motion.div
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
-          className="w-full max-w-2xl max-h-[90vh] bg-[#0B172A] border border-[rgba(255,255,255,0.1)] rounded-[24px] shadow-2xl flex flex-col overflow-hidden"
+          className="w-full max-w-2xl max-h-[calc(100dvh-120px)] bg-[#0B172A] border border-[rgba(255,255,255,0.1)] rounded-[24px] shadow-2xl flex flex-col overflow-hidden"
           onClick={e => e.stopPropagation()}
         >
           <div className="p-6 md:p-8 border-b border-[rgba(255,255,255,0.05)] relative shrink-0">
@@ -115,7 +115,7 @@ export default function JoinTeamModal() {
                 </p>
                 <button
                   onClick={close}
-                  className="px-8 py-3 bg-[#0F1F35] border border-[rgba(255,255,255,0.1)] text-white font-mono uppercase tracking-widest text-sm rounded-full hover:border-[#6BE6FF] transition-all"
+                  className="px-8 py-3 bg-[#0F1F35] border border-[rgba(255,255,255,0.1)] text-white font-sans uppercase tracking-widest text-sm rounded-full hover:border-[#6BE6FF] transition-all"
                 >
                   Close
                 </button>
