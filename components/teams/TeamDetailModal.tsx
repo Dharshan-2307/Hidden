@@ -4,6 +4,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, Users, Wrench, CheckCircle, Trophy, ArrowRight } from "lucide-react";
 import { TeamData } from "./TeamCard";
 import { useEffect } from "react";
+import Portrait from "./Portrait";
+import { divisionMembers } from "@/lib/data/team-people";
 
 interface TeamDetailModalProps {
   team: TeamData | null;
@@ -26,6 +28,7 @@ export default function TeamDetailModal({ team, onClose, onJoinClick }: TeamDeta
   if (!team) return null;
 
   const Icon = team.icon;
+  const members = divisionMembers[team.id] ?? [];
 
   const statusColors = {
     Recruiting: "text-[#4ADE80]",
@@ -40,7 +43,7 @@ export default function TeamDetailModal({ team, onClose, onJoinClick }: TeamDeta
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-6 bg-black/60 backdrop-blur-sm"
+        className="fixed inset-0 z-[100] flex items-center justify-center p-4 pt-[107px] md:p-6 md:pt-[111px] bg-black/60 backdrop-blur-sm"
         onClick={onClose}
       >
         <motion.div
@@ -48,7 +51,7 @@ export default function TeamDetailModal({ team, onClose, onJoinClick }: TeamDeta
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
           transition={{ type: "spring", damping: 25, stiffness: 300 }}
-          className="w-full max-w-4xl max-h-[90vh] bg-[#0B172A] border border-[rgba(255,255,255,0.1)] rounded-[24px] shadow-2xl overflow-hidden flex flex-col"
+          className="w-full max-w-4xl max-h-[calc(100dvh-127px)] bg-[#0B172A] border border-[rgba(255,255,255,0.1)] rounded-[24px] shadow-2xl overflow-hidden flex flex-col"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header with Gradient Background */}
@@ -78,7 +81,7 @@ export default function TeamDetailModal({ team, onClose, onJoinClick }: TeamDeta
                   <h2 className="font-display text-3xl md:text-4xl font-bold text-white uppercase tracking-tight">
                     {team.name}
                   </h2>
-                  <span className={`font-mono text-xs uppercase tracking-widest px-3 py-1 rounded-full border border-current bg-black/20 ${statusColors[team.status]}`}>
+                  <span className={`font-sans text-xs uppercase tracking-widest px-3 py-1 rounded-full border border-current bg-black/20 ${statusColors[team.status]}`}>
                     {team.status}
                   </span>
                 </div>
@@ -91,6 +94,25 @@ export default function TeamDetailModal({ team, onClose, onJoinClick }: TeamDeta
 
           {/* Scrollable Content */}
           <div className="p-8 md:p-10 overflow-y-auto custom-scrollbar flex-grow bg-[#0B172A]">
+            {/* Members */}
+            <div className="mb-10">
+              <h3 className="flex items-center gap-2 font-display text-xl text-white mb-5 uppercase tracking-wide">
+                <Users className="text-[#6BE6FF]" size={20} /> Members
+                <span className="font-sans text-sm normal-case tracking-normal text-[#B8C7D9]">({members.length})</span>
+              </h3>
+              <ul className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-4">
+                {members.map((m) => (
+                  <li key={m.id} className="flex flex-col">
+                    <Portrait person={m} gradient={team.gradient} className="aspect-[4/5] w-full" />
+                    <span className={`mt-2 text-sm font-semibold leading-tight ${m.name ? "text-white" : "text-white/45"}`}>
+                      {m.name || "To be announced"}
+                    </span>
+                    <span className="text-[0.7rem] uppercase tracking-[0.14em] text-[#B8C7D9]">{m.role}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
 
               {/* Left Column */}
@@ -115,12 +137,12 @@ export default function TeamDetailModal({ team, onClose, onJoinClick }: TeamDeta
                   </h3>
                   <div className="flex flex-wrap gap-2">
                     {team.skills.map((skill, i) => (
-                      <span key={i} className="px-3 py-1.5 bg-[#0F1F35] border border-[rgba(255,255,255,0.05)] rounded-md font-mono text-xs text-white">
+                      <span key={i} className="px-3 py-1.5 bg-[#0F1F35] border border-[rgba(255,255,255,0.05)] rounded-md font-sans text-xs text-white">
                         {skill}
                       </span>
                     ))}
                     {team.tools.map((tool, i) => (
-                      <span key={i} className="px-3 py-1.5 bg-[rgba(107,230,255,0.1)] border border-[rgba(107,230,255,0.2)] rounded-md font-mono text-xs text-[#6BE6FF]">
+                      <span key={i} className="px-3 py-1.5 bg-[rgba(107,230,255,0.1)] border border-[rgba(107,230,255,0.2)] rounded-md font-sans text-xs text-[#6BE6FF]">
                         {tool}
                       </span>
                     ))}
@@ -163,8 +185,8 @@ export default function TeamDetailModal({ team, onClose, onJoinClick }: TeamDeta
 
           {/* Footer Action */}
           <div className="p-6 md:p-8 bg-[#0F1F35] border-t border-[rgba(255,255,255,0.05)] flex flex-col md:flex-row justify-between items-center gap-4 shrink-0">
-            <div className="font-mono text-sm text-[#B8C7D9]">
-              Currently has <span className="text-white font-bold text-lg">{team.memberCount}</span> active members
+            <div className="font-sans text-sm text-[#B8C7D9]">
+              Currently has <span className="text-white font-bold text-lg">{members.length}</span> active members
             </div>
 
             <button
