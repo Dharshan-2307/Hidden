@@ -4,12 +4,6 @@
    Asset paths rewritten to /teams-sketchbook/.
    ═══════════════════════════════════════════════════════════════════════ */
 
-@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:block;
-  src:url(/teams-sketchbook/instrument-serif.woff2) format('woff2')}
-@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:block;
-  src:url(/teams-sketchbook/instrument-serif-italic.woff2) format('woff2')}
-@font-face{font-family:'Newsreader';font-style:normal;font-weight:200 600;font-display:swap;
-  src:url(/teams-sketchbook/newsreader.woff2) format('woff2')}
 
 .sb-root{
   --paper:#ece7dc;
@@ -18,8 +12,8 @@
   --ink-faint:rgba(43,39,33,.36);
   --hairline:rgba(43,39,33,.14);
   --earth:#9a6a3e;
-  --display:'Instrument Serif',"New York",Georgia,'Times New Roman',serif;
-  --font:'Newsreader',"New York",Georgia,'Times New Roman',serif;
+  --display:'Space Grotesk',sans-serif;
+  --font:'Inter',sans-serif;
   --track-caps:.24em;
   --track-nav:.06em;
   position:relative;
@@ -466,7 +460,7 @@
   margin-bottom: 1.8%;
 }
 .sb-root .jo-plate-stamp {
-  font-family: monospace;
+  font-family: var(--font);
   font-size: clamp(9px, 1vw, 13px);
   font-weight: 800;
   letter-spacing: 0.22em;
@@ -599,7 +593,7 @@
 
 /* ---- stamp text: FIX #2 — simple inline text, no oversized circle ---- */
 .sb-root .jo-stamp-text {
-  font-family: monospace;
+  font-family: var(--font);
   font-size: clamp(8px, 0.75vw, 10.5px);
   letter-spacing: 0.16em;
   color: rgba(140, 88, 40, 0.55);
