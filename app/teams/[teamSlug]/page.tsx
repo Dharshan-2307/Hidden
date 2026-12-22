@@ -64,7 +64,7 @@ export default function TeamDetailsPage({ params }: { params: Promise<{ teamSlug
       />
 
       <div className="container mx-auto px-[5vw] relative z-10">
-        <Link href="/teams" className="inline-flex items-center gap-2 text-gray-400 hover:text-white transition-colors font-mono uppercase text-sm tracking-widest mb-12">
+        <Link href="/teams" className="inline-flex items-center gap-2 text-gray-400 hover:text-white transition-colors font-sans uppercase text-sm tracking-widest mb-12">
           <ArrowLeft size={16} /> Return to Divisions
         </Link>
 
@@ -93,7 +93,7 @@ export default function TeamDetailsPage({ params }: { params: Promise<{ teamSlug
                 <div className="p-6 relative flex-grow">
                   <div className="absolute -top-6 left-6 w-12 h-1 bg-[var(--accent-blue)]" style={{ backgroundColor: team.color }}></div>
                   <h3 className="text-2xl font-bold font-display uppercase tracking-wide text-white mb-1">{member.name}</h3>
-                  <p className="font-mono text-sm uppercase tracking-widest" style={{ color: team.color }}>{member.role}</p>
+                  <p className="font-sans text-sm uppercase tracking-widest" style={{ color: team.color }}>{member.role}</p>
                 </div>
               </div>
             </BorderGlow>
