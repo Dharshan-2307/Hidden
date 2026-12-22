@@ -48,7 +48,7 @@ export default function About() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent z-10" />
               <div className="absolute bottom-5 left-5 right-5 flex flex-col gap-1 z-20">
-                <span className="font-mono text-[0.62rem] tracking-[4px] text-primary uppercase font-bold">
+                <span className="font-sans text-[0.62rem] tracking-[4px] text-primary uppercase font-bold">
                   Workshops
                 </span>
                 <h3 className="font-display text-lg tracking-[1px] text-white uppercase leading-tight">
@@ -75,7 +75,7 @@ export default function About() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent z-10" />
               <div className="absolute bottom-4 left-4 right-4 flex flex-col gap-1 z-20">
-                <span className="font-mono text-[0.62rem] tracking-[4px] text-primary uppercase font-bold">
+                <span className="font-sans text-[0.62rem] tracking-[4px] text-primary uppercase font-bold">
                   Collaboration
                 </span>
                 <h3 className="font-display text-md tracking-[1px] text-white uppercase leading-tight">
@@ -102,7 +102,7 @@ export default function About() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent z-10" />
               <div className="absolute bottom-4 left-4 right-4 flex flex-col gap-1 z-20">
-                <span className="font-mono text-[0.58rem] tracking-[4px] text-primary uppercase font-bold">
+                <span className="font-sans text-[0.58rem] tracking-[4px] text-primary uppercase font-bold">
                   Achievements
                 </span>
                 <h3 className="font-display text-xs tracking-[1px] text-white uppercase leading-tight">
@@ -120,7 +120,7 @@ export default function About() {
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.9 }}
         >
-          <span className="font-mono text-[0.6rem] tracking-[5px] text-primary mb-3 block uppercase">
+          <span className="font-sans text-[0.6rem] tracking-[5px] text-primary mb-3 block uppercase">
             // 01 — Who We Are
           </span>
           <h2 className="font-display text-[clamp(2.5rem,5vw,5rem)] tracking-[2px] uppercase leading-none text-paper">
@@ -138,7 +138,7 @@ export default function About() {
           </p>
 
           <div className="mt-8 p-6 border-l-[3px] border-primary bg-surface rounded-r-[4px] transition-colors duration-300">
-            <p className="font-mono text-[0.8rem] leading-[1.7] text-paper/60 italic">
+            <p className="font-sans text-[0.8rem] leading-[1.7] text-paper/60 italic">
               "Empowering the next generation of engineers through hands-on learning, collaboration, and relentless innovation."
             </p>
           </div>
@@ -166,7 +166,7 @@ export default function About() {
                 <div className="astat-num font-display text-[1.8rem] font-bold text-primary leading-none transition-colors duration-300">
                   {stat.num}
                 </div>
-                <div className="astat-label font-mono text-[0.58rem] tracking-[3px] text-muted mt-2 uppercase">
+                <div className="astat-label font-sans text-[0.58rem] tracking-[3px] text-muted mt-2 uppercase">
                   {stat.label}
                 </div>
               </SpotlightCard>
