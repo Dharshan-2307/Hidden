@@ -59,13 +59,13 @@ function ImageField({
 
   return (
     <div className="space-y-2">
-      <label className="text-xs font-mono text-gray-300 uppercase tracking-wider block">
+      <label className="text-xs font-sans text-gray-300 uppercase tracking-wider block">
         {label}
       </label>
       <div className="flex flex-col sm:flex-row gap-3">
         <label className="flex-1 flex items-center justify-center gap-2.5 bg-black/50 border-2 border-dashed border-white/15 hover:border-[var(--primary)]/60 rounded-xl p-3.5 cursor-pointer transition-all group">
           <Upload size={16} className="text-[var(--primary)] group-hover:scale-110 transition-transform" />
-          <span className="text-xs font-mono text-gray-300 group-hover:text-white">
+          <span className="text-xs font-sans text-gray-300 group-hover:text-white">
             {uploading
               ? "Uploading to Supabase..."
               : value
@@ -88,7 +88,7 @@ function ImageField({
           placeholder={placeholder || "Or paste image URL (https://...)"}
           value={value.startsWith("data:") ? "" : value}
           onChange={(e) => onChange(e.target.value)}
-          className="flex-1 bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-[var(--primary)] font-mono"
+          className="flex-1 bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-[var(--primary)] font-sans"
         />
       </div>
       {value && (
@@ -97,7 +97,7 @@ function ImageField({
           <button
             type="button"
             onClick={() => onChange("")}
-            className="absolute top-1.5 right-1.5 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-red-400 hover:bg-red-500 hover:text-white cursor-pointer"
+            className="absolute top-1.5 right-1.5 px-2 py-0.5 rounded bg-black/80 text-[10px] font-sans text-red-400 hover:bg-red-500 hover:text-white cursor-pointer"
           >
             Clear
           </button>
@@ -112,7 +112,7 @@ function SampleButton({ onClick }: { onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 border border-[var(--primary)]/30 text-[var(--primary)] font-mono text-[11px] transition-colors cursor-pointer shrink-0"
+      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 border border-[var(--primary)]/30 text-[var(--primary)] font-sans text-[11px] transition-colors cursor-pointer shrink-0"
     >
       <Sparkles size={12} /> Fill Sample Payload
     </button>
@@ -238,24 +238,24 @@ export function AnnouncementsModule({
             placeholder="Optional Link (e.g. /events or https://...)"
             value={ctaLink}
             onChange={(e) => setCtaLink(e.target.value)}
-            className="bg-black/50 border border-white/10 rounded-xl p-3.5 text-sm text-white font-mono focus:outline-none focus:border-[var(--primary)]"
+            className="bg-black/50 border border-white/10 rounded-xl p-3.5 text-sm text-white font-sans focus:outline-none focus:border-[var(--primary)]"
           />
         </div>
 
         <button
           type="submit"
-          className="w-full bg-[var(--primary)] text-black font-bold font-mono text-xs uppercase tracking-wider py-3.5 rounded-xl hover:shadow-[var(--glow)] transition-all flex items-center justify-center gap-2 cursor-pointer"
+          className="w-full bg-[var(--primary)] text-black font-bold font-sans text-xs uppercase tracking-wider py-3.5 rounded-xl hover:shadow-[var(--glow)] transition-all flex items-center justify-center gap-2 cursor-pointer"
         >
           <Save size={16} /> Publish Announcement to Homepage
         </button>
       </form>
 
       <div className="pt-6 border-t border-white/10 space-y-3">
-        <h3 className="text-sm font-mono uppercase tracking-wider text-gray-300">
+        <h3 className="text-sm font-sans uppercase tracking-wider text-gray-300">
           Published Announcements ({announcements.length})
         </h3>
         {announcements.length === 0 ? (
-          <div className="p-6 rounded-2xl border border-dashed border-white/10 text-center text-xs font-mono text-gray-500">
+          <div className="p-6 rounded-2xl border border-dashed border-white/10 text-center text-xs font-sans text-gray-500">
             No announcements published yet.
           </div>
         ) : (
@@ -266,17 +266,17 @@ export function AnnouncementsModule({
             >
               <div>
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="px-2 py-0.5 rounded text-[10px] font-mono uppercase bg-[var(--primary)]/20 text-[var(--primary)]">
+                  <span className="px-2 py-0.5 rounded text-[10px] font-sans uppercase bg-[var(--primary)]/20 text-[var(--primary)]">
                     {a.tag}
                   </span>
                   <span
-                    className={`px-2 py-0.5 rounded text-[10px] font-mono uppercase ${
+                    className={`px-2 py-0.5 rounded text-[10px] font-sans uppercase ${
                       a.active ? "bg-emerald-900/60 text-emerald-300" : "bg-gray-800 text-gray-400"
                     }`}
                   >
                     {a.active ? "Live" : "Paused"}
                   </span>
-                  <span className="text-[10px] font-mono text-gray-500">{a.createdAt}</span>
+                  <span className="text-[10px] font-sans text-gray-500">{a.createdAt}</span>
                 </div>
                 <h4 className="text-sm font-bold text-white">{a.title}</h4>
                 <p className="text-xs text-gray-400">{a.message}</p>
@@ -285,7 +285,7 @@ export function AnnouncementsModule({
                 <button
                   type="button"
                   onClick={() => toggleAnnouncement(a.id)}
-                  className="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-mono text-gray-300 flex items-center gap-1.5 cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-sans text-gray-300 flex items-center gap-1.5 cursor-pointer"
                 >
                   {a.active ? <EyeOff size={13} /> : <Eye size={13} />}
                   {a.active ? "Pause" : "Show"}
@@ -426,7 +426,7 @@ export function AchievementsModule({
               key={s}
               type="button"
               onClick={() => setScope(s)}
-              className={`py-2.5 rounded-xl text-xs font-mono font-bold border transition-all cursor-pointer ${
+              className={`py-2.5 rounded-xl text-xs font-sans font-bold border transition-all cursor-pointer ${
                 scope === s
                   ? "bg-[var(--primary)] text-black border-[var(--primary)]"
                   : "bg-black/40 text-gray-400 border-white/10 hover:text-white"
@@ -539,7 +539,7 @@ export function AchievementsModule({
             placeholder="Proof URL (GitHub, Paper, Certificate)"
             value={proofUrl}
             onChange={(e) => setProofUrl(e.target.value)}
-            className="bg-black/50 border border-white/10 rounded-xl p-3.5 text-xs font-mono text-white focus:outline-none focus:border-[var(--primary)]"
+            className="bg-black/50 border border-white/10 rounded-xl p-3.5 text-xs font-sans text-white focus:outline-none focus:border-[var(--primary)]"
           />
           <input
             type="text"
@@ -552,18 +552,18 @@ export function AchievementsModule({
 
         <button
           type="submit"
-          className="w-full bg-[var(--primary)] text-black font-bold font-mono text-xs uppercase tracking-wider py-3.5 rounded-xl hover:shadow-[var(--glow)] transition-all flex items-center justify-center gap-2 cursor-pointer"
+          className="w-full bg-[var(--primary)] text-black font-bold font-sans text-xs uppercase tracking-wider py-3.5 rounded-xl hover:shadow-[var(--glow)] transition-all flex items-center justify-center gap-2 cursor-pointer"
         >
           <Save size={16} /> Publish Achievement to /achievements
         </button>
       </form>
 
       <div className="pt-6 border-t border-white/10 space-y-3">
-        <h3 className="text-sm font-mono uppercase tracking-wider text-gray-300">
+        <h3 className="text-sm font-sans uppercase tracking-wider text-gray-300">
           Custom Achievements ({achievements.length})
         </h3>
         {achievements.length === 0 ? (
-          <div className="p-6 rounded-2xl border border-dashed border-white/10 text-center text-xs font-mono text-gray-500">
+          <div className="p-6 rounded-2xl border border-dashed border-white/10 text-center text-xs font-sans text-gray-500">
             No custom achievements added yet.
           </div>
         ) : (
@@ -580,10 +580,10 @@ export function AchievementsModule({
                 />
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 mb-0.5">
-                    <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[var(--primary)]/20 text-[var(--primary)]">
+                    <span className="text-[10px] font-sans uppercase px-2 py-0.5 rounded bg-[var(--primary)]/20 text-[var(--primary)]">
                       {ach.scope}
                     </span>
-                    <span className="text-[10px] font-mono text-gray-400">{ach.tier}</span>
+                    <span className="text-[10px] font-sans text-gray-400">{ach.tier}</span>
                   </div>
                   <h4 className="text-sm font-bold text-white truncate">{ach.title}</h4>
                   <p className="text-xs text-gray-400 truncate">
@@ -610,7 +610,7 @@ export function AchievementsModule({
 const HERO_SLOTS = [
   { id: "top-left", label: "Top Left Hero Card", defaultSrc: "/gallery-hero/cluster-top-left-v2.png" },
   { id: "bottom-left", label: "Bottom Left Hero Card", defaultSrc: "/gallery-hero/cluster-bottom-left-v2.png" },
-  { id: "top-right", label: "Top Right Hero Card", defaultSrc: "/gallery-hero/cluster-top-right-v2.png" },
+  { id: "top-right", label: "Top Right Hero Card", defaultSrc: "/gallery-hero/cluster-top-right-v3.png" },
   { id: "bottom-right", label: "Bottom Right Hero Card", defaultSrc: "/gallery-hero/cluster-bottom-right-v2.png" },
 ];
 
@@ -753,18 +753,18 @@ export function GalleryModule({
 
         <button
           type="submit"
-          className="w-full bg-[var(--primary)] text-black font-bold font-mono text-xs uppercase tracking-wider py-3.5 rounded-xl hover:shadow-[var(--glow)] transition-all flex items-center justify-center gap-2 cursor-pointer"
+          className="w-full bg-[var(--primary)] text-black font-bold font-sans text-xs uppercase tracking-wider py-3.5 rounded-xl hover:shadow-[var(--glow)] transition-all flex items-center justify-center gap-2 cursor-pointer"
         >
           <Save size={16} /> Pin Photo to /gallery
         </button>
       </form>
 
       <div className="pt-6 border-t border-white/10 space-y-3">
-        <h3 className="text-sm font-mono uppercase tracking-wider text-gray-300">
+        <h3 className="text-sm font-sans uppercase tracking-wider text-gray-300">
           Uploaded Gallery Photos ({eventGallery.length})
         </h3>
         {eventGallery.length === 0 ? (
-          <div className="p-6 rounded-2xl border border-dashed border-white/10 text-center text-xs font-mono text-gray-500">
+          <div className="p-6 rounded-2xl border border-dashed border-white/10 text-center text-xs font-sans text-gray-500">
             No custom photos pinned yet.
           </div>
         ) : (
@@ -782,7 +782,7 @@ export function GalleryModule({
                   />
                   <div className="min-w-0">
                     <p className="text-xs font-bold text-white truncate">{p.caption}</p>
-                    <p className="text-[11px] font-mono text-gray-400 truncate">
+                    <p className="text-[11px] font-sans text-gray-400 truncate">
                       {p.eventTitle} &bull; {p.category}
                     </p>
                   </div>
@@ -803,7 +803,7 @@ export function GalleryModule({
       {/* Hero Corner Showcase Slots (4 Individual Slots) */}
       <div className="pt-6 border-t border-white/10 space-y-3">
         <div>
-          <h3 className="text-sm font-mono uppercase tracking-wider text-gray-300">
+          <h3 className="text-sm font-sans uppercase tracking-wider text-gray-300">
             Gallery Hero Corner Photos (4 Slots)
           </h3>
           <p className="text-[11px] text-gray-500 mt-0.5">
@@ -828,14 +828,14 @@ export function GalleryModule({
                   />
                   <div className="min-w-0">
                     <p className="text-xs font-bold text-white truncate">{slot.label}</p>
-                    <p className="text-[11px] font-mono text-gray-400">
+                    <p className="text-[11px] font-sans text-gray-400">
                       {override ? "Custom photo active" : "Default photo"}
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-1.5 shrink-0">
-                  <label className="px-2.5 py-1.5 rounded-lg bg-[var(--primary)]/15 hover:bg-[var(--primary)]/25 text-[var(--primary)] text-[11px] font-mono cursor-pointer">
+                  <label className="px-2.5 py-1.5 rounded-lg bg-[var(--primary)]/15 hover:bg-[var(--primary)]/25 text-[var(--primary)] text-[11px] font-sans cursor-pointer">
                     Replace
                     <input
                       type="file"
@@ -893,7 +893,7 @@ export function GalleryModule({
       {/* Existing Seed Gallery Photos (Individual Remove / Restore) */}
       <div className="pt-6 border-t border-white/10 space-y-3">
         <div>
-          <h3 className="text-sm font-mono uppercase tracking-wider text-gray-300">
+          <h3 className="text-sm font-sans uppercase tracking-wider text-gray-300">
             Existing Polaroid Wall Photos ({seedPhotos.length - hiddenGalleryIds.length} active / {seedPhotos.length} total)
           </h3>
           <p className="text-[11px] text-gray-500 mt-0.5">
@@ -923,7 +923,7 @@ export function GalleryModule({
                   />
                   <div className="min-w-0">
                     <p className="text-xs font-bold text-white truncate">{item.caption}</p>
-                    <p className="text-[11px] font-mono text-gray-400 truncate">
+                    <p className="text-[11px] font-sans text-gray-400 truncate">
                       {item.eventTitle} &bull; {isHidden ? "Removed" : "Visible"}
                     </p>
                   </div>
@@ -933,7 +933,7 @@ export function GalleryModule({
                   <button
                     type="button"
                     onClick={() => restoreGalleryPhoto(item.uniqueKey)}
-                    className="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-mono text-white cursor-pointer shrink-0"
+                    className="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-sans text-white cursor-pointer shrink-0"
                   >
                     Restore
                   </button>
@@ -1084,20 +1084,20 @@ export function TeamsModule({
             placeholder="LinkedIn URL (optional)"
             value={linkedin}
             onChange={(e) => setLinkedin(e.target.value)}
-            className="bg-black/50 border border-white/10 rounded-xl p-3.5 text-xs font-mono text-white focus:outline-none focus:border-[var(--primary)]"
+            className="bg-black/50 border border-white/10 rounded-xl p-3.5 text-xs font-sans text-white focus:outline-none focus:border-[var(--primary)]"
           />
           <input
             type="url"
             placeholder="GitHub URL (optional)"
             value={github}
             onChange={(e) => setGithub(e.target.value)}
-            className="bg-black/50 border border-white/10 rounded-xl p-3.5 text-xs font-mono text-white focus:outline-none focus:border-[var(--primary)]"
+            className="bg-black/50 border border-white/10 rounded-xl p-3.5 text-xs font-sans text-white focus:outline-none focus:border-[var(--primary)]"
           />
         </div>
 
         <button
           type="submit"
-          className="w-full bg-[var(--primary)] text-black font-bold font-mono text-xs uppercase tracking-wider py-3.5 rounded-xl hover:shadow-[var(--glow)] transition-all flex items-center justify-center gap-2 cursor-pointer"
+          className="w-full bg-[var(--primary)] text-black font-bold font-sans text-xs uppercase tracking-wider py-3.5 rounded-xl hover:shadow-[var(--glow)] transition-all flex items-center justify-center gap-2 cursor-pointer"
         >
           <Save size={16} /> Add Member to /teams/{teamSlug}
         </button>
@@ -1105,19 +1105,19 @@ export function TeamsModule({
 
       <div className="pt-6 border-t border-white/10 space-y-3">
         <div className="flex items-center justify-between">
-          <h3 className="text-sm font-mono uppercase tracking-wider text-gray-300">
+          <h3 className="text-sm font-sans uppercase tracking-wider text-gray-300">
             Custom Members in {teamSlug.toUpperCase()} ({currentMembers.length})
           </h3>
           <Link
             href={`/teams/${teamSlug}`}
-            className="text-xs font-mono text-[var(--primary)] flex items-center gap-1 hover:underline"
+            className="text-xs font-sans text-[var(--primary)] flex items-center gap-1 hover:underline"
           >
             View /teams/{teamSlug} <ExternalLink size={12} />
           </Link>
         </div>
 
         {currentMembers.length === 0 ? (
-          <div className="p-6 rounded-2xl border border-dashed border-white/10 text-center text-xs font-mono text-gray-500">
+          <div className="p-6 rounded-2xl border border-dashed border-white/10 text-center text-xs font-sans text-gray-500">
             No custom members added to this team yet.
           </div>
         ) : (
@@ -1134,7 +1134,7 @@ export function TeamsModule({
                 />
                 <div>
                   <h4 className="text-sm font-bold text-white">{m.name}</h4>
-                  <p className="text-xs font-mono text-[var(--primary)]">{m.role}</p>
+                  <p className="text-xs font-sans text-[var(--primary)]">{m.role}</p>
                 </div>
               </div>
               <button
@@ -1270,24 +1270,24 @@ export function ResourcesModule({
             placeholder="Resource URL (Drive, GitHub, PDF) *"
             value={link}
             onChange={(e) => setLink(e.target.value)}
-            className="bg-black/50 border border-white/10 rounded-xl p-3.5 text-xs font-mono text-white focus:outline-none focus:border-[var(--primary)]"
+            className="bg-black/50 border border-white/10 rounded-xl p-3.5 text-xs font-sans text-white focus:outline-none focus:border-[var(--primary)]"
           />
         </div>
 
         <button
           type="submit"
-          className="w-full bg-[var(--primary)] text-black font-bold font-mono text-xs uppercase tracking-wider py-3.5 rounded-xl hover:shadow-[var(--glow)] transition-all flex items-center justify-center gap-2 cursor-pointer"
+          className="w-full bg-[var(--primary)] text-black font-bold font-sans text-xs uppercase tracking-wider py-3.5 rounded-xl hover:shadow-[var(--glow)] transition-all flex items-center justify-center gap-2 cursor-pointer"
         >
           <Save size={16} /> Publish Resource to /resources
         </button>
       </form>
 
       <div className="pt-6 border-t border-white/10 space-y-3">
-        <h3 className="text-sm font-mono uppercase tracking-wider text-gray-300">
+        <h3 className="text-sm font-sans uppercase tracking-wider text-gray-300">
           Custom Resources ({resources.length})
         </h3>
         {resources.length === 0 ? (
-          <div className="p-6 rounded-2xl border border-dashed border-white/10 text-center text-xs font-mono text-gray-500">
+          <div className="p-6 rounded-2xl border border-dashed border-white/10 text-center text-xs font-sans text-gray-500">
             No custom resources added yet.
           </div>
         ) : (
@@ -1298,10 +1298,10 @@ export function ResourcesModule({
             >
               <div>
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="px-2 py-0.5 rounded text-[10px] font-mono uppercase bg-[var(--primary)]/20 text-[var(--primary)]">
+                  <span className="px-2 py-0.5 rounded text-[10px] font-sans uppercase bg-[var(--primary)]/20 text-[var(--primary)]">
                     {r.tag}
                   </span>
-                  <span className="text-[10px] font-mono text-gray-400 uppercase">{r.type}</span>
+                  <span className="text-[10px] font-sans text-gray-400 uppercase">{r.type}</span>
                 </div>
                 <h4 className="text-sm font-bold text-white">{r.title}</h4>
                 <p className="text-xs text-gray-400">{r.description}</p>
@@ -1347,7 +1347,7 @@ export function TicketsModule({ onConfirm }: { onConfirm: ConfirmFn }) {
       </div>
 
       {supportTickets.length === 0 ? (
-        <div className="p-10 rounded-2xl border border-dashed border-white/10 text-center text-xs font-mono text-gray-500">
+        <div className="p-10 rounded-2xl border border-dashed border-white/10 text-center text-xs font-sans text-gray-500">
           No open support tickets.
         </div>
       ) : (
@@ -1360,13 +1360,13 @@ export function TicketsModule({ onConfirm }: { onConfirm: ConfirmFn }) {
               <div>
                 <h4 className="text-sm font-bold text-white">{t.subject || t.name || "Support Request"}</h4>
                 <p className="text-xs text-gray-400 mt-1">{t.message || t.issue || JSON.stringify(t)}</p>
-                {t.email && <p className="text-[11px] font-mono text-[var(--primary)] mt-1">{t.email}</p>}
+                {t.email && <p className="text-[11px] font-sans text-[var(--primary)] mt-1">{t.email}</p>}
               </div>
               <button
                 type="button"
                 onClick={() => askDelete(t.id, t.subject || t.name || "Support Ticket")}
                 title="Resolve / Delete"
-                className="px-3 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 text-xs font-mono cursor-pointer shrink-0"
+                className="px-3 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 text-xs font-sans cursor-pointer shrink-0"
               >
                 Resolve
               </button>
