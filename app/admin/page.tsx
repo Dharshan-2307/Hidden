@@ -175,7 +175,7 @@ export default function AdminPage() {
   if (authLoading) {
     return (
       <div className="min-h-screen bg-[var(--bg)] text-white flex items-center justify-center pt-24 px-4">
-        <p className="font-mono text-xs uppercase tracking-widest text-[var(--primary)] animate-pulse">
+        <p className="font-sans text-xs uppercase tracking-widest text-[var(--primary)] animate-pulse">
           Verifying Session...
         </p>
       </div>
@@ -207,14 +207,14 @@ export default function AdminPage() {
                 placeholder="Enter Chapter PIN"
                 value={pin}
                 onChange={(e) => setPin(e.target.value)}
-                className="bg-black/60 border border-white/10 rounded-xl p-3.5 text-white focus:outline-none focus:border-[var(--primary)] text-center text-lg tracking-widest transition-colors font-mono"
+                className="bg-black/60 border border-white/10 rounded-xl p-3.5 text-white focus:outline-none focus:border-[var(--primary)] text-center text-lg tracking-widest transition-colors font-sans"
                 required
               />
-              {error && <p className="text-red-400 text-xs font-mono">{error}</p>}
+              {error && <p className="text-red-400 text-xs font-sans">{error}</p>}
               
               <button
                 type="submit"
-                className="bg-[var(--primary)] text-black font-bold font-mono text-xs uppercase tracking-wider py-3.5 rounded-xl hover:shadow-[var(--glow)] transition-all cursor-pointer"
+                className="bg-[var(--primary)] text-black font-bold font-sans text-xs uppercase tracking-wider py-3.5 rounded-xl hover:shadow-[var(--glow)] transition-all cursor-pointer"
               >
                 Authenticate System
               </button>
@@ -245,7 +245,7 @@ export default function AdminPage() {
 
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--primary)]">
+                  <span className="font-sans text-xs font-bold uppercase tracking-wider text-[var(--primary)]">
                     Published Successfully!
                   </span>
                   <span className="w-2 h-2 rounded-full bg-[var(--primary)] animate-ping" />
@@ -261,7 +261,7 @@ export default function AdminPage() {
                   {publishedToast.href && (
                     <Link
                       href={publishedToast.href}
-                      className="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-black font-bold font-mono text-xs uppercase tracking-wider hover:opacity-90 transition-all flex items-center gap-1.5 shadow-[var(--glow)]"
+                      className="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-black font-bold font-sans text-xs uppercase tracking-wider hover:opacity-90 transition-all flex items-center gap-1.5 shadow-[var(--glow)]"
                     >
                       <span>View Live</span>
                       <ExternalLink size={13} />
@@ -270,7 +270,7 @@ export default function AdminPage() {
 
                   <button
                     onClick={() => setPublishedToast(null)}
-                    className="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white font-mono text-xs transition-colors cursor-pointer"
+                    className="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white font-sans text-xs transition-colors cursor-pointer"
                   >
                     Dismiss
                   </button>
@@ -292,7 +292,7 @@ export default function AdminPage() {
       {/* Top Header */}
       <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8 pb-6 border-b border-white/10">
         <div>
-          <span className="font-mono text-xs uppercase tracking-widest text-[var(--primary)] flex items-center gap-1.5 font-bold mb-1">
+          <span className="font-sans text-xs uppercase tracking-widest text-[var(--primary)] flex items-center gap-1.5 font-bold mb-1">
             <span className="w-2 h-2 rounded-full bg-[var(--primary)] animate-pulse" />
             Chapter Control Room
           </span>
@@ -304,7 +304,7 @@ export default function AdminPage() {
         <div className="flex items-center gap-3">
           <Link
             href="/events"
-            className="px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-xs font-mono text-white hover:text-[var(--primary)] hover:border-[var(--primary)]/50 transition-all flex items-center gap-1.5"
+            className="px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-xs font-sans text-white hover:text-[var(--primary)] hover:border-[var(--primary)]/50 transition-all flex items-center gap-1.5"
           >
             <span>Live Events Page</span>
             <ExternalLink size={13} />
@@ -312,7 +312,7 @@ export default function AdminPage() {
 
           <button
             onClick={logout}
-            className="px-4 py-2 rounded-lg border border-red-500/30 text-red-400 hover:bg-red-500/10 text-xs font-mono transition-colors cursor-pointer"
+            className="px-4 py-2 rounded-lg border border-red-500/30 text-red-400 hover:bg-red-500/10 text-xs font-sans transition-colors cursor-pointer"
           >
             Lock Portal
           </button>
@@ -335,7 +335,7 @@ export default function AdminPage() {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`text-left px-4 py-3 rounded-xl font-mono text-xs uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer flex items-center justify-between border ${
+              className={`text-left px-4 py-3 rounded-xl font-sans text-xs uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer flex items-center justify-between border ${
                 activeTab === tab.id
                   ? "bg-[var(--primary)] text-black font-bold border-[var(--primary)] shadow-[var(--glow)]"
                   : "bg-[var(--bg2)] text-gray-400 border-white/10 hover:text-white hover:border-white/20"
@@ -355,7 +355,7 @@ export default function AdminPage() {
         <div className="flex-1 bg-[var(--bg2)] border border-[var(--border)] rounded-3xl p-6 sm:p-8 relative shadow-2xl">
           
           {successMsg && (
-            <div className="mb-6 p-4 rounded-xl bg-[var(--primary)]/15 border-2 border-[var(--primary)] text-[var(--primary)] text-xs font-mono flex items-center justify-between gap-3 shadow-[var(--glow)] animate-fadeIn">
+            <div className="mb-6 p-4 rounded-xl bg-[var(--primary)]/15 border-2 border-[var(--primary)] text-[var(--primary)] text-xs font-sans flex items-center justify-between gap-3 shadow-[var(--glow)] animate-fadeIn">
               <div className="flex items-center gap-2.5">
                 <CheckCircle2 size={18} />
                 <span className="font-bold">{successMsg}</span>
@@ -385,7 +385,7 @@ export default function AdminPage() {
                 <button
                   type="button"
                   onClick={fillEventSample}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 border border-[var(--primary)]/30 text-[var(--primary)] font-mono text-[11px] transition-colors cursor-pointer shrink-0 self-start sm:self-center"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 border border-[var(--primary)]/30 text-[var(--primary)] font-sans text-[11px] transition-colors cursor-pointer shrink-0 self-start sm:self-center"
                 >
                   <Sparkles size={12} /> Fill Sample Payload
                 </button>
@@ -396,7 +396,7 @@ export default function AdminPage() {
                 
                 {/* Title */}
                 <div>
-                  <label className="block text-xs font-mono uppercase tracking-widest text-[var(--primary)] mb-2 font-bold">
+                  <label className="block text-xs font-sans uppercase tracking-widest text-[var(--primary)] mb-2 font-bold">
                     Event Name *
                   </label>
                   <input
@@ -412,7 +412,7 @@ export default function AdminPage() {
                 {/* Category & Status */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-xs font-mono uppercase tracking-widest text-gray-400 mb-2">
+                    <label className="block text-xs font-sans uppercase tracking-widest text-gray-400 mb-2">
                       Event Category *
                     </label>
                     <select
@@ -432,11 +432,11 @@ export default function AdminPage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono uppercase tracking-widest text-gray-400 mb-2">
+                    <label className="block text-xs font-sans uppercase tracking-widest text-gray-400 mb-2">
                       Event Stage / Status *
                     </label>
                     <div className="flex gap-4 p-2 bg-black/40 border border-white/10 rounded-xl">
-                      <label className="flex-1 flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-mono cursor-pointer transition-all has-[:checked]:bg-[var(--primary)] has-[:checked]:text-black has-[:checked]:font-bold text-gray-400">
+                      <label className="flex-1 flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-sans cursor-pointer transition-all has-[:checked]:bg-[var(--primary)] has-[:checked]:text-black has-[:checked]:font-bold text-gray-400">
                         <input
                           type="radio"
                           name="status"
@@ -447,7 +447,7 @@ export default function AdminPage() {
                         />
                         Upcoming Mission
                       </label>
-                      <label className="flex-1 flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-mono cursor-pointer transition-all has-[:checked]:bg-[var(--secondary)] has-[:checked]:text-white has-[:checked]:font-bold text-gray-400">
+                      <label className="flex-1 flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-sans cursor-pointer transition-all has-[:checked]:bg-[var(--secondary)] has-[:checked]:text-white has-[:checked]:font-bold text-gray-400">
                         <input
                           type="radio"
                           name="status"
@@ -465,7 +465,7 @@ export default function AdminPage() {
                 {/* Date & Location */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-xs font-mono uppercase tracking-widest text-gray-400 mb-2">
+                    <label className="block text-xs font-sans uppercase tracking-widest text-gray-400 mb-2">
                       Event Date &amp; Time *
                     </label>
                     <input
@@ -478,7 +478,7 @@ export default function AdminPage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono uppercase tracking-widest text-gray-400 mb-2">
+                    <label className="block text-xs font-sans uppercase tracking-widest text-gray-400 mb-2">
                       Campus Venue / Room *
                     </label>
                     <input
@@ -494,7 +494,7 @@ export default function AdminPage() {
 
                 {/* Description */}
                 <div>
-                  <label className="block text-xs font-mono uppercase tracking-widest text-gray-400 mb-2">
+                  <label className="block text-xs font-sans uppercase tracking-widest text-gray-400 mb-2">
                     Event Description *
                   </label>
                   <textarea
@@ -510,7 +510,7 @@ export default function AdminPage() {
                 {/* Poster: File Upload OR URL */}
                 <div className="p-5 rounded-2xl bg-black/40 border border-white/10 space-y-4">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-mono uppercase tracking-widest text-[var(--primary)] font-bold flex items-center gap-1.5">
+                    <label className="text-xs font-sans uppercase tracking-widest text-[var(--primary)] font-bold flex items-center gap-1.5">
                       <ImageIcon size={14} />
                       Event Poster Artwork
                     </label>
@@ -520,10 +520,10 @@ export default function AdminPage() {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {/* Device File Picker */}
                     <div>
-                      <span className="text-[11px] font-mono text-gray-400 block mb-1.5">Option A: Choose File from Device</span>
+                      <span className="text-[11px] font-sans text-gray-400 block mb-1.5">Option A: Choose File from Device</span>
                       <label className="flex flex-col items-center justify-center border-2 border-dashed border-white/15 hover:border-[var(--primary)]/60 rounded-xl p-4 cursor-pointer transition-colors text-center group bg-white/[0.01]">
                         <Upload size={20} className="text-gray-400 group-hover:text-[var(--primary)] mb-1 transition-colors" />
-                        <span className="text-xs text-gray-300 font-mono">Upload JPG / PNG / WEBP</span>
+                        <span className="text-xs text-gray-300 font-sans">Upload JPG / PNG / WEBP</span>
                         <span className="text-[10px] text-gray-500">Max 3MB</span>
                         <input
                           type="file"
@@ -536,12 +536,12 @@ export default function AdminPage() {
 
                     {/* Image URL Input */}
                     <div>
-                      <span className="text-[11px] font-mono text-gray-400 block mb-1.5">Option B: Image URL</span>
+                      <span className="text-[11px] font-sans text-gray-400 block mb-1.5">Option B: Image URL</span>
                       <input
                         type="url"
                         value={eventPoster}
                         onChange={(e) => setEventPoster(e.target.value)}
-                        className="w-full bg-black/60 border border-white/10 rounded-xl px-4 py-3 text-xs text-white placeholder-gray-600 focus:outline-none focus:border-[var(--primary)] transition-colors font-mono"
+                        className="w-full bg-black/60 border border-white/10 rounded-xl px-4 py-3 text-xs text-white placeholder-gray-600 focus:outline-none focus:border-[var(--primary)] transition-colors font-sans"
                         placeholder="https://images.unsplash.com/..."
                       />
                       <p className="text-[10px] text-gray-500 mt-1">Leave empty to use high-res default poster.</p>
@@ -567,20 +567,20 @@ export default function AdminPage() {
                 {/* Form Link & Stat Badge */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-xs font-mono uppercase tracking-widest text-gray-400 mb-2">
+                    <label className="block text-xs font-sans uppercase tracking-widest text-gray-400 mb-2">
                       Registration Form URL (Google Form / Unstop)
                     </label>
                     <input
                       type="url"
                       value={eventFormLink}
                       onChange={(e) => setEventFormLink(e.target.value)}
-                      className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-xs text-white placeholder-gray-600 focus:outline-none focus:border-[var(--primary)] transition-colors font-mono"
+                      className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-xs text-white placeholder-gray-600 focus:outline-none focus:border-[var(--primary)] transition-colors font-sans"
                       placeholder="https://forms.google.com/..."
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono uppercase tracking-widest text-gray-400 mb-2">
+                    <label className="block text-xs font-sans uppercase tracking-widest text-gray-400 mb-2">
                       Key Stat / Prize Badge
                     </label>
                     <input
@@ -595,7 +595,7 @@ export default function AdminPage() {
 
                 {/* Highlights Tags */}
                 <div>
-                  <label className="block text-xs font-mono uppercase tracking-widest text-gray-400 mb-2">
+                  <label className="block text-xs font-sans uppercase tracking-widest text-gray-400 mb-2">
                     Event Feature Tags (Type &amp; Press Enter)
                   </label>
                   <div className="flex gap-2 mb-3">
@@ -604,13 +604,13 @@ export default function AdminPage() {
                       value={newHighlight}
                       onChange={(e) => setNewHighlight(e.target.value)}
                       onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), handleAddHighlight())}
-                      className="flex-1 bg-black/50 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-gray-600 focus:outline-none focus:border-[var(--primary)] transition-colors font-mono"
+                      className="flex-1 bg-black/50 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder-gray-600 focus:outline-none focus:border-[var(--primary)] transition-colors font-sans"
                       placeholder="e.g. 24h Non-Stop Sprint, Hardware Kits Provided, Food Included..."
                     />
                     <button
                       type="button"
                       onClick={handleAddHighlight}
-                      className="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer"
+                      className="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-sans text-xs uppercase tracking-wider transition-colors cursor-pointer"
                     >
                       Add Tag
                     </button>
@@ -621,7 +621,7 @@ export default function AdminPage() {
                       {eventHighlights.map((hl, i) => (
                         <span
                           key={i}
-                          className="bg-white/5 text-[var(--primary)] px-3 py-1 rounded-full text-xs font-mono border border-white/10 flex items-center gap-1.5"
+                          className="bg-white/5 text-[var(--primary)] px-3 py-1 rounded-full text-xs font-sans border border-white/10 flex items-center gap-1.5"
                         >
                           <span>✓ {hl}</span>
                           <button
@@ -641,7 +641,7 @@ export default function AdminPage() {
                 <div className="pt-4 border-t border-white/10">
                   <button
                     type="submit"
-                    className="w-full bg-[var(--primary)] text-black font-bold font-mono text-sm uppercase tracking-wider py-4 rounded-xl hover:shadow-[var(--glow)] transition-all flex items-center justify-center gap-2 cursor-pointer hover:scale-[1.01]"
+                    className="w-full bg-[var(--primary)] text-black font-bold font-sans text-sm uppercase tracking-wider py-4 rounded-xl hover:shadow-[var(--glow)] transition-all flex items-center justify-center gap-2 cursor-pointer hover:scale-[1.01]"
                   >
                     <Save size={18} />
                     <span>Deploy &amp; Publish Event to /events</span>
@@ -675,15 +675,15 @@ export default function AdminPage() {
                           </div>
                           <div>
                             <div className="flex items-center gap-2 mb-1">
-                              <span className="px-2 py-0.5 rounded text-[10px] font-mono uppercase bg-[var(--primary)] text-black font-bold">
+                              <span className="px-2 py-0.5 rounded text-[10px] font-sans uppercase bg-[var(--primary)] text-black font-bold">
                                 {ev.category || "Event"}
                               </span>
-                              <span className={`px-2 py-0.5 rounded text-[10px] font-mono uppercase ${ev.type === "completed" ? "bg-purple-900/60 text-purple-300" : "bg-emerald-900/60 text-emerald-300"}`}>
+                              <span className={`px-2 py-0.5 rounded text-[10px] font-sans uppercase ${ev.type === "completed" ? "bg-purple-900/60 text-purple-300" : "bg-emerald-900/60 text-emerald-300"}`}>
                                 {ev.type || "upcoming"}
                               </span>
                             </div>
                             <h4 className="text-sm font-bold text-white font-display line-clamp-1">{ev.name}</h4>
-                            <span className="text-xs text-gray-400 font-mono flex items-center gap-1 mt-0.5">
+                            <span className="text-xs text-gray-400 font-sans flex items-center gap-1 mt-0.5">
                               <Calendar size={12} className="text-[var(--primary)]" />
                               {ev.date} · {ev.location}
                             </span>
@@ -693,7 +693,7 @@ export default function AdminPage() {
                         <div className="flex items-center gap-3 self-end sm:self-center">
                           <Link
                             href="/events"
-                            className="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-mono text-gray-300 hover:text-white transition-colors"
+                            className="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-sans text-gray-300 hover:text-white transition-colors"
                           >
                             View Live
                           </Link>
@@ -711,7 +711,7 @@ export default function AdminPage() {
                     ))}
                   </div>
                 ) : (
-                  <div className="p-8 rounded-2xl border border-dashed border-white/10 text-center text-gray-500 text-xs font-mono">
+                  <div className="p-8 rounded-2xl border border-dashed border-white/10 text-center text-gray-500 text-xs font-sans">
                     No custom events created yet. Use the form above to release an event.
                   </div>
                 )}
