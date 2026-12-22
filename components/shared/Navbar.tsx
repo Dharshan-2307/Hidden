@@ -14,10 +14,10 @@ export default function Navbar() {
   const links = [
     { label: "Home", href: "/" },
     { label: "Events", href: "/events" },
-    { label: "Team", href: "/#teams" },
+    { label: "Team", href: "/teams" },
     { label: "Achievements", href: "/achievements" },
     { label: "Gallery", href: "/gallery" },
-    { label: "Contact Us", href: "/#footer" },
+    { label: "Contact Us", href: "/contact" },
   ];
 
   const gooeyItems = [...links];
@@ -43,7 +43,7 @@ export default function Navbar() {
             </div>
           </Link>
           <div className="w-[1.5px] h-10 bg-slate-700/80"></div>
-          <div className="font-mono text-[0.62rem] tracking-[2px] text-gray-300 font-semibold leading-[1.4] uppercase">
+          <div className="font-sans text-[0.62rem] tracking-[2px] text-gray-300 font-semibold leading-[1.4] uppercase">
             MBU &amp; SVEC<br />CHAPTER
           </div>
         </div>
@@ -54,7 +54,7 @@ export default function Navbar() {
           <div className="overflow-hidden h-full flex items-center justify-center pt-2 px-2">
             <GooeyNav
               items={gooeyItems}
-              initialActiveIndex={pathname.includes('events') ? 1 : pathname.includes('teams') ? 2 : pathname.includes('achievements') ? 3 : pathname.includes('gallery') ? 4 : 0}
+              initialActiveIndex={Math.max(0, links.findIndex((l) => l.href !== "/" && pathname.startsWith(l.href)))}
               colors={[1, 2, 3, 1, 2, 3]} // uses default CSS vars in GooeyNav, but we might need to define them if missing
             />
           </div>
@@ -86,7 +86,7 @@ export default function Navbar() {
                   <Link
                     href={link.href}
                     onClick={() => setIsOpen(false)}
-                    className="block font-mono text-sm tracking-[2px] uppercase text-gray-300 font-bold hover:text-white hover:text-shadow-[0_0_8px_rgba(0,212,255,0.8)] transition-all"
+                    className="block font-sans text-sm tracking-[2px] uppercase text-gray-300 font-bold hover:text-white hover:text-shadow-[0_0_8px_rgba(0,212,255,0.8)] transition-all"
                   >
                     {link.label}
                   </Link>
