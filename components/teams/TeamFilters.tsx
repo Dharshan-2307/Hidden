@@ -28,7 +28,7 @@ export default function TeamFilters({ searchQuery, setSearchQuery, activeFilter,
           <button
             key={filter}
             onClick={() => setActiveFilter(filter)}
-            className={`px-5 py-2 rounded-full font-mono text-xs uppercase tracking-widest transition-all duration-300 border ${activeFilter === filter
+            className={`px-5 py-2 rounded-full font-sans text-xs uppercase tracking-widest transition-all duration-300 border ${activeFilter === filter
                 ? "bg-[#6BE6FF] text-[#071120] border-[#6BE6FF] shadow-[0_0_15px_rgba(107,230,255,0.4)]"
                 : "bg-transparent text-[#B8C7D9] border-[rgba(255,255,255,0.1)] hover:border-[#6BE6FF]/50 hover:text-white"
               }`}
@@ -46,7 +46,7 @@ export default function TeamFilters({ searchQuery, setSearchQuery, activeFilter,
           placeholder="Search teams or skills..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="w-full bg-[#0B172A] border border-[rgba(255,255,255,0.1)] text-white text-sm rounded-full pl-11 pr-4 py-3 focus:outline-none focus:border-[#6BE6FF] focus:shadow-[0_0_15px_rgba(107,230,255,0.2)] transition-all placeholder:text-[#B8C7D9]/50 font-mono"
+          className="w-full bg-[#0B172A] border border-[rgba(255,255,255,0.1)] text-white text-sm rounded-full pl-11 pr-4 py-3 focus:outline-none focus:border-[#6BE6FF] focus:shadow-[0_0_15px_rgba(107,230,255,0.2)] transition-all placeholder:text-[#B8C7D9]/50 font-sans"
         />
       </div>
     </div>
