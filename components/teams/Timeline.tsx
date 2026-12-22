@@ -54,7 +54,7 @@ export default function Timeline() {
 
                   {/* Content */}
                   <div className={`w-full md:w-[45%] ${isEven ? 'md:pr-12 md:text-right' : 'md:pl-12 md:text-left'}`}>
-                    <span className="font-mono text-xl font-bold text-[#4ADE80] mb-2 block">
+                    <span className="font-sans text-xl font-bold text-[#4ADE80] mb-2 block">
                       {event.year}
                     </span>
                     <h3 className="font-display text-2xl font-bold text-white mb-2">
