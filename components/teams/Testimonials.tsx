@@ -40,7 +40,7 @@ export default function Testimonials() {
 
       <div className="max-w-7xl mx-auto px-[5vw] mb-12">
         <div className="text-center">
-          <span className="font-mono text-xs tracking-[4px] uppercase text-[#6BE6FF] font-bold mb-2 block">
+          <span className="font-sans text-xs tracking-[4px] uppercase text-[#6BE6FF] font-bold mb-2 block">
             Member Stories
           </span>
           <h2 className="font-display text-3xl md:text-4xl font-bold uppercase tracking-wide text-white">
@@ -82,7 +82,7 @@ export default function Testimonials() {
                 </div>
                 <div>
                   <h4 className="text-white font-bold text-sm">{item.author}</h4>
-                  <p className="text-[#6BE6FF] text-xs font-mono">{item.role}</p>
+                  <p className="text-[#6BE6FF] text-xs font-sans">{item.role}</p>
                 </div>
               </div>
             </div>
