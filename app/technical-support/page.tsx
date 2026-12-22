@@ -42,7 +42,7 @@ export default function TechnicalSupportPage() {
             System<br/>
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--accent-blue)] to-[var(--accent-purple)]">Diagnostics</span>
           </h1>
-          <p className="text-gray-400 mb-8 font-mono leading-relaxed">
+          <p className="text-gray-400 mb-8 font-sans leading-relaxed">
             Encountered an anomaly in the matrix? Need to request a feature upgrade? Submit a ticket to the engineering core. We monitor all frequencies.
           </p>
           
@@ -53,7 +53,7 @@ export default function TechnicalSupportPage() {
               </div>
               <div>
                 <h3 className="font-bold text-white uppercase tracking-wider text-sm mb-1">Bug Reports</h3>
-                <p className="text-xs text-gray-500 font-mono">Report visual glitches, broken links, or system failures.</p>
+                <p className="text-xs text-gray-500 font-sans">Report visual glitches, broken links, or system failures.</p>
               </div>
             </div>
             <div className="flex items-start gap-4">
@@ -62,7 +62,7 @@ export default function TechnicalSupportPage() {
               </div>
               <div>
                 <h3 className="font-bold text-white uppercase tracking-wider text-sm mb-1">Feature Requests</h3>
-                <p className="text-xs text-gray-500 font-mono">Suggest new modules for the ISTE portal.</p>
+                <p className="text-xs text-gray-500 font-sans">Suggest new modules for the ISTE portal.</p>
               </div>
             </div>
             <div className="flex items-start gap-4">
@@ -71,7 +71,7 @@ export default function TechnicalSupportPage() {
               </div>
               <div>
                 <h3 className="font-bold text-white uppercase tracking-wider text-sm mb-1">General Inquiry</h3>
-                <p className="text-xs text-gray-500 font-mono">Questions about technical events or membership.</p>
+                <p className="text-xs text-gray-500 font-sans">Questions about technical events or membership.</p>
               </div>
             </div>
           </div>
@@ -92,41 +92,41 @@ export default function TechnicalSupportPage() {
                     <Send size={32} />
                   </div>
                   <h3 className="text-2xl font-display font-bold mb-2">Transmission Received</h3>
-                  <p className="text-gray-400 font-mono text-sm">Your ticket has been logged in the system. Our engineers will review it shortly.</p>
+                  <p className="text-gray-400 font-sans text-sm">Your ticket has been logged in the system. Our engineers will review it shortly.</p>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div className="grid grid-cols-2 gap-6">
                     <div>
-                      <label className="block text-[10px] text-gray-500 uppercase tracking-widest mb-2 font-mono">Operative Name</label>
+                      <label className="block text-[10px] text-gray-500 uppercase tracking-widest mb-2 font-sans">Operative Name</label>
                       <input 
                         type="text" 
                         required
                         value={formData.name}
                         onChange={e => setFormData({...formData, name: e.target.value})}
-                        className="w-full bg-[#151522] border border-gray-700/50 rounded-lg p-3 text-white focus:border-[var(--accent-blue)] outline-none font-mono text-sm transition-colors" 
+                        className="w-full bg-[#151522] border border-gray-700/50 rounded-lg p-3 text-white focus:border-[var(--accent-blue)] outline-none font-sans text-sm transition-colors" 
                         placeholder="John Doe" 
                       />
                     </div>
                     <div>
-                      <label className="block text-[10px] text-gray-500 uppercase tracking-widest mb-2 font-mono">Comms Channel (Email)</label>
+                      <label className="block text-[10px] text-gray-500 uppercase tracking-widest mb-2 font-sans">Comms Channel (Email)</label>
                       <input 
                         type="email" 
                         required
                         value={formData.email}
                         onChange={e => setFormData({...formData, email: e.target.value})}
-                        className="w-full bg-[#151522] border border-gray-700/50 rounded-lg p-3 text-white focus:border-[var(--accent-blue)] outline-none font-mono text-sm transition-colors" 
+                        className="w-full bg-[#151522] border border-gray-700/50 rounded-lg p-3 text-white focus:border-[var(--accent-blue)] outline-none font-sans text-sm transition-colors" 
                         placeholder="john@example.com" 
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-[10px] text-gray-500 uppercase tracking-widest mb-2 font-mono">Ticket Classification</label>
+                    <label className="block text-[10px] text-gray-500 uppercase tracking-widest mb-2 font-sans">Ticket Classification</label>
                     <select 
                       value={formData.type}
                       onChange={e => setFormData({...formData, type: e.target.value})}
-                      className="w-full bg-[#151522] border border-gray-700/50 rounded-lg p-3 text-white focus:border-[var(--accent-blue)] outline-none font-mono text-sm transition-colors appearance-none"
+                      className="w-full bg-[#151522] border border-gray-700/50 rounded-lg p-3 text-white focus:border-[var(--accent-blue)] outline-none font-sans text-sm transition-colors appearance-none"
                     >
                       <option value="bug">System Bug / Glitch</option>
                       <option value="feature">Feature Request</option>
@@ -135,13 +135,13 @@ export default function TechnicalSupportPage() {
                   </div>
 
                   <div>
-                    <label className="block text-[10px] text-gray-500 uppercase tracking-widest mb-2 font-mono">Log Details</label>
+                    <label className="block text-[10px] text-gray-500 uppercase tracking-widest mb-2 font-sans">Log Details</label>
                     <textarea 
                       required
                       value={formData.description}
                       onChange={e => setFormData({...formData, description: e.target.value})}
                       rows={5} 
-                      className="w-full bg-[#151522] border border-gray-700/50 rounded-lg p-3 text-white focus:border-[var(--accent-blue)] outline-none font-mono text-sm transition-colors resize-none" 
+                      className="w-full bg-[#151522] border border-gray-700/50 rounded-lg p-3 text-white focus:border-[var(--accent-blue)] outline-none font-sans text-sm transition-colors resize-none" 
                       placeholder="Describe the anomaly in detail..." 
                     />
                   </div>
