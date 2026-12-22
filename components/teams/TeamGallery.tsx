@@ -127,7 +127,7 @@ export default function TeamGallery() {
             <button
               key={filter}
               onClick={() => setActiveFilter(filter)}
-              className={`px-6 py-2 rounded-full font-mono text-xs uppercase tracking-widest transition-all duration-300 border ${activeFilter === filter
+              className={`px-6 py-2 rounded-full font-sans text-xs uppercase tracking-widest transition-all duration-300 border ${activeFilter === filter
                   ? "bg-[#6BE6FF] text-[#071120] border-[#6BE6FF] shadow-[0_0_15px_rgba(107,230,255,0.4)]"
                   : "bg-transparent text-[#B8C7D9] border-[rgba(255,255,255,0.1)] hover:border-[#6BE6FF]/50 hover:text-white"
                 }`}
@@ -160,7 +160,7 @@ export default function TeamGallery() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#071120]/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <span className="font-mono text-[10px] uppercase tracking-widest text-[#6BE6FF] mb-1 block">
+                      <span className="font-sans text-[10px] uppercase tracking-widest text-[#6BE6FF] mb-1 block">
                         {img.category}
                       </span>
                       <h3 className="text-white font-medium text-sm">
@@ -225,7 +225,7 @@ export default function TeamGallery() {
               />
               <div className="absolute bottom-4 text-center bg-black/50 px-6 py-2 rounded-full backdrop-blur-sm">
                 <p className="text-white font-medium">{filteredImages[lightboxIndex].alt}</p>
-                <p className="text-gray-400 font-mono text-xs mt-1 uppercase tracking-widest">{filteredImages[lightboxIndex].category}</p>
+                <p className="text-gray-400 font-sans text-xs mt-1 uppercase tracking-widest">{filteredImages[lightboxIndex].category}</p>
               </div>
             </motion.div>
           </motion.div>
