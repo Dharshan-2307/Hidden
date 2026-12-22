@@ -55,7 +55,7 @@ const CLUSTERS: PhotoCluster[] = [
   {
     id: "top-right",
     name: "Our Champions & Heritage",
-    src: "/gallery-hero/cluster-top-right-v2.png",
+    src: "/gallery-hero/cluster-top-right-v3.png",
     title: "Victory, Medals & Chapter Pride",
     caption: "Our student leaders and competitive teams celebrating with medals alongside the official ISTE banner.",
     category: "Team & Achievers",
@@ -238,7 +238,7 @@ export default function GalleryHero() {
         <div className="w-full pt-1 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <span className="w-8 sm:w-14 h-[1px] bg-white/20"></span>
-            <span className="font-mono text-[10px] sm:text-[11px] tracking-[0.28em] text-gray-400 font-medium uppercase">
+            <span className="font-sans text-[10px] sm:text-[11px] tracking-[0.28em] text-gray-400 font-medium uppercase">
               ISTE PHOTOGRAPHY ARCHIVE
             </span>
             <span className="w-8 sm:w-14 h-[1px] bg-white/20"></span>
@@ -251,7 +251,7 @@ export default function GalleryHero() {
             onMouseLeave={() => setIsPaused(false)}
           >
             <span className="w-2 h-2 rounded-full bg-[#df9e52] animate-pulse"></span>
-            <span className="text-[11px] font-mono tracking-wider text-gray-300 font-medium">
+            <span className="text-[11px] font-sans tracking-wider text-gray-300 font-medium">
               {BACKGROUND_SLIDES[currentSlide].tag}
             </span>
 
@@ -308,7 +308,7 @@ export default function GalleryHero() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="flex items-center gap-2 mb-3.5 font-mono text-xs tracking-[0.3em] text-gray-400 font-medium"
+            className="flex items-center gap-2 mb-3.5 font-sans text-xs tracking-[0.3em] text-gray-400 font-medium"
           >
             <span className="text-[#df9e52]/60">—</span>
             <span>2026 EDITION</span>
@@ -362,7 +362,7 @@ export default function GalleryHero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.7, delay: 0.4 }}
-            className="mt-10 sm:mt-12 flex items-center justify-center gap-4 sm:gap-7 font-mono text-xs sm:text-sm tracking-wider"
+            className="mt-10 sm:mt-12 flex items-center justify-center gap-4 sm:gap-7 font-sans text-xs sm:text-sm tracking-wider"
           >
             <div className="flex items-center gap-2 text-gray-400">
               <span className="text-[#df9e52] text-xs">✦</span>
@@ -431,7 +431,7 @@ export default function GalleryHero() {
           >
             <span
               className="text-white text-2xl tracking-wide select-none drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]"
-              style={{ fontFamily: "'Caveat', cursive", transform: "rotate(3deg)" }}
+              style={{ transform: "rotate(3deg)" }}
             >
               Our People
             </span>
@@ -470,7 +470,7 @@ export default function GalleryHero() {
           >
             <span
               className="text-white text-xl tracking-wide select-none drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]"
-              style={{ fontFamily: "'Caveat', cursive", transform: "rotate(-4deg)" }}
+              style={{ transform: "rotate(-4deg)" }}
             >
               ISTE Forever ♡
             </span>
@@ -483,7 +483,7 @@ export default function GalleryHero() {
           >
             <span
               className="text-white text-xl tracking-wide select-none drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]"
-              style={{ fontFamily: "'Caveat', cursive", transform: "rotate(2deg)" }}
+              style={{ transform: "rotate(2deg)" }}
             >
               More Memories...
             </span>
@@ -522,7 +522,7 @@ export default function GalleryHero() {
           >
             <span
               className="text-white text-2xl tracking-wide select-none drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]"
-              style={{ fontFamily: "'Caveat', cursive", transform: "rotate(-6deg)" }}
+              style={{ transform: "rotate(-6deg)" }}
             >
               Hackathon
             </span>
@@ -564,11 +564,11 @@ export default function GalleryHero() {
         <div className="flex items-center justify-between px-2 mb-2">
           <span
             className="text-white text-lg font-normal"
-            style={{ fontFamily: "'Caveat', cursive" }}
+            
           >
             Featured Moments & Memories ✦
           </span>
-          <span className="text-[11px] text-gray-500 font-mono">Swipe →</span>
+          <span className="text-[11px] text-gray-500 font-sans">Swipe →</span>
         </div>
         <div className="flex gap-4 overflow-x-auto pb-4 pt-2 no-scrollbar snap-x">
           {clusters.map((c) => (
@@ -629,12 +629,12 @@ export default function GalleryHero() {
 
               <div className="mt-4 border-t border-white/10 pt-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs uppercase tracking-wider font-mono text-[#df9e52]">
+                  <span className="text-xs uppercase tracking-wider font-sans text-[#df9e52]">
                     {selectedCluster.category}
                   </span>
                   <span
                     className="text-gray-400 text-base"
-                    style={{ fontFamily: "'Caveat', cursive" }}
+                    
                   >
                     {selectedCluster.name}
                   </span>
