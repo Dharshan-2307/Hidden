@@ -76,7 +76,7 @@ export default function TeamSpotlight() {
               />
 
               <div className="absolute inset-0 p-8 md:p-16 flex flex-col justify-end z-10">
-                <span className="font-mono text-xs uppercase tracking-[4px] mb-4 block" style={{ color: spotlightTeams[currentIndex].color }}>
+                <span className="font-sans text-xs uppercase tracking-[4px] mb-4 block" style={{ color: spotlightTeams[currentIndex].color }}>
                   Team of the Month
                 </span>
                 <h3 className="font-display text-4xl md:text-6xl font-black text-white uppercase tracking-tight mb-4 drop-shadow-lg">
