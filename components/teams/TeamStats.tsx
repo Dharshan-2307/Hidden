@@ -28,7 +28,7 @@ export default function TeamStats() {
           transition={{ duration: 0.6 }}
           className="text-center mb-12"
         >
-          <span className="font-mono text-xs tracking-[4px] uppercase text-[#4ADE80] font-bold">
+          <span className="font-sans text-xs tracking-[4px] uppercase text-[#4ADE80] font-bold">
             Impact & Reach
           </span>
           <h2 className="font-display text-3xl md:text-4xl text-white mt-2 font-bold uppercase tracking-wide">
@@ -49,7 +49,7 @@ export default function TeamStats() {
               {/* Hover Glow */}
               <div className="absolute inset-0 bg-gradient-to-br from-[#6BE6FF]/0 to-[#6BE6FF]/0 group-hover:from-[#6BE6FF]/10 group-hover:to-transparent transition-all duration-500 pointer-events-none" />
 
-              <div className="font-mono text-3xl md:text-5xl font-bold text-white mb-2 relative z-10 group-hover:text-[#6BE6FF] transition-colors duration-300 drop-shadow-[0_0_10px_rgba(107,230,255,0)] group-hover:drop-shadow-[0_0_15px_rgba(107,230,255,0.4)]">
+              <div className="font-sans text-3xl md:text-5xl font-bold text-white mb-2 relative z-10 group-hover:text-[#6BE6FF] transition-colors duration-300 drop-shadow-[0_0_10px_rgba(107,230,255,0)] group-hover:drop-shadow-[0_0_15px_rgba(107,230,255,0.4)]">
                 {inView ? (
                   <CountUp end={stat.value} duration={2.5} separator="," />
                 ) : (
