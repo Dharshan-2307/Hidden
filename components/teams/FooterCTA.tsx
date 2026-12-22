@@ -30,7 +30,7 @@ export default function FooterCTA() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <span className="font-mono text-xs tracking-[4px] uppercase text-[#6BE6FF] font-bold mb-4 block">
+          <span className="font-sans text-xs tracking-[4px] uppercase text-[#6BE6FF] font-bold mb-4 block">
             Your Journey Starts Here
           </span>
           <h2 className="font-display text-4xl md:text-6xl font-bold uppercase tracking-tight text-white mb-6">
