@@ -50,7 +50,7 @@ export default function Contact() {
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.9 }}
         >
-          <span className="font-mono text-[0.6rem] tracking-[5px] text-amber mb-3 block uppercase">
+          <span className="font-sans text-[0.6rem] tracking-[5px] text-amber mb-3 block uppercase">
             // 05 — Get in Touch
           </span>
           <h2 className="font-display text-[clamp(2.5rem,5vw,5rem)] tracking-[2px] uppercase leading-none text-paper">
@@ -91,7 +91,7 @@ export default function Contact() {
                         className="w-full bg-surface border border-border rounded px-4 py-3 text-paper placeholder:text-text-dim/50 focus:outline-none focus:border-amber transition-colors"
                       />
                       {errors.name && (
-                        <span className="text-red-500 text-sm mt-1 block font-mono">
+                        <span className="text-red-500 text-sm mt-1 block font-sans">
                           {errors.name.message}
                         </span>
                       )}
@@ -103,7 +103,7 @@ export default function Contact() {
                         className="w-full bg-surface border border-border rounded px-4 py-3 text-paper placeholder:text-text-dim/50 focus:outline-none focus:border-amber transition-colors"
                       />
                       {errors.email && (
-                        <span className="text-red-500 text-sm mt-1 block font-mono">
+                        <span className="text-red-500 text-sm mt-1 block font-sans">
                           {errors.email.message}
                         </span>
                       )}
@@ -116,7 +116,7 @@ export default function Contact() {
                         className="w-full bg-surface border border-border rounded px-4 py-3 text-paper placeholder:text-text-dim/50 focus:outline-none focus:border-amber transition-colors resize-none"
                       />
                       {errors.message && (
-                        <span className="text-red-500 text-sm mt-1 block font-mono">
+                        <span className="text-red-500 text-sm mt-1 block font-sans">
                           {errors.message.message}
                         </span>
                       )}
@@ -125,7 +125,7 @@ export default function Contact() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="font-mono text-[0.72rem] tracking-[3px] uppercase w-full py-4 bg-amber text-ink rounded font-medium transition-all duration-300 hover:bg-[#ffbe45] hover:shadow-[0_10px_25px_rgba(232,160,32,0.2)] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-4"
+                    className="font-sans text-[0.72rem] tracking-[3px] uppercase w-full py-4 bg-amber text-ink rounded font-medium transition-all duration-300 hover:bg-[#ffbe45] hover:shadow-[0_10px_25px_rgba(232,160,32,0.2)] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-4"
                   >
                     {isSubmitting ? "Sending..." : "Send Message"}
                     {!isSubmitting && <Send size={16} />}
