@@ -2,6 +2,8 @@
 
 import { motion } from "framer-motion";
 import SpotlightCard from "@/components/ui/SpotlightCard";
+import Portrait from "./Portrait";
+import { divisionMembers } from "@/lib/data/team-people";
 
 export interface TeamData {
   id: string;
@@ -26,6 +28,7 @@ interface TeamCardProps {
 
 export default function TeamCard({ team, onClick }: TeamCardProps) {
   const Icon = team.icon;
+  const members = divisionMembers[team.id] ?? [];
 
   const statusColors = {
     Recruiting: "bg-[#4ADE80] text-[#071120] shadow-[0_0_10px_rgba(74,222,128,0.5)]",
@@ -60,12 +63,12 @@ export default function TeamCard({ team, onClick }: TeamCardProps) {
           >
             <Icon size={24} className="text-white" />
           </div>
-          <div className={`font-mono text-[10px] uppercase tracking-widest px-3 py-1 rounded-full font-bold ${statusColors[team.status]}`}>
+          <div className={`font-sans text-[10px] uppercase tracking-widest px-3 py-1 rounded-full font-bold ${statusColors[team.status]}`}>
             {team.status}
           </div>
         </div>
 
-        <h3 className="font-display text-2xl font-bold text-white mb-2 relative z-10 group-hover:text-transparent group-hover:bg-clip-text transition-colors duration-300" style={{ backgroundImage: `linear-gradient(135deg, ${team.gradient})` }}>
+        <h3 className="font-display text-2xl font-bold text-white mb-2 relative z-10 bg-clip-text group-hover:text-transparent transition-colors duration-300" style={{ backgroundImage: `linear-gradient(135deg, ${team.gradient})` }}>
           {team.name}
         </h3>
 
@@ -73,11 +76,31 @@ export default function TeamCard({ team, onClick }: TeamCardProps) {
           {team.description}
         </p>
 
-        <div className="flex justify-between items-center relative z-10 pt-4 border-t border-[rgba(255,255,255,0.05)]">
-          <div className="font-mono text-xs text-[#B8C7D9]">
-            <span className="text-white font-bold">{team.memberCount}</span> Members
+        {/* Member avatars */}
+        <div className="relative z-10 mb-4 flex items-center gap-3">
+          <div className="flex -space-x-2.5">
+            {members.slice(0, 5).map((m) => (
+              <Portrait
+                key={m.id}
+                person={m}
+                gradient={team.gradient}
+                variant="avatar"
+                className="h-9 w-9 ring-2 ring-[#0F1F35]"
+              />
+            ))}
+            {members.length > 5 && (
+              <span className="relative flex h-9 w-9 items-center justify-center rounded-full bg-[#071120] text-[0.65rem] font-semibold text-white ring-2 ring-[#0F1F35]">
+                +{members.length - 5}
+              </span>
+            )}
           </div>
-          <button className="font-mono text-xs uppercase tracking-widest text-white flex items-center gap-2 group-hover:gap-3 transition-all">
+        </div>
+
+        <div className="flex justify-between items-center gap-3 relative z-10 pt-4 border-t border-[rgba(255,255,255,0.05)]">
+          <div className="font-sans text-xs text-[#B8C7D9] whitespace-nowrap">
+            <span className="text-white font-bold">{members.length}</span> Members
+          </div>
+          <button className="font-sans text-xs uppercase tracking-widest text-white flex items-center gap-2 group-hover:gap-3 transition-all">
             Explore <span className="text-[#6BE6FF]">→</span>
           </button>
         </div>
