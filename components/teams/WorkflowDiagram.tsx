@@ -31,7 +31,7 @@ export default function WorkflowDiagram() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <span className="font-mono text-xs tracking-[4px] uppercase text-[#7c3aed] font-bold mb-2 block">
+          <span className="font-sans text-xs tracking-[4px] uppercase text-[#7c3aed] font-bold mb-2 block">
             The ISTE Engine
           </span>
           <h2 className="font-display text-4xl md:text-5xl font-bold uppercase tracking-wide text-white">
@@ -93,7 +93,7 @@ export default function WorkflowDiagram() {
                         <h3 className="font-display text-xl font-bold text-white mb-1">
                           {step.title}
                         </h3>
-                        <span className="font-mono text-[10px] uppercase tracking-widest px-3 py-1 rounded-full bg-black/30 border" style={{ borderColor: `${step.color}40`, color: step.color }}>
+                        <span className="font-sans text-[10px] uppercase tracking-widest px-3 py-1 rounded-full bg-black/30 border" style={{ borderColor: `${step.color}40`, color: step.color }}>
                           {step.team}
                         </span>
                       </div>
