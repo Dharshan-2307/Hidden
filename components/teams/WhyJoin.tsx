@@ -19,7 +19,7 @@ export default function WhyJoin() {
     <section className="py-24 px-[5vw] bg-[#071120] relative overflow-hidden">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
-          <span className="font-mono text-xs tracking-[4px] uppercase text-[#6BE6FF] font-bold mb-2 block">
+          <span className="font-sans text-xs tracking-[4px] uppercase text-[#6BE6FF] font-bold mb-2 block">
             The Benefits
           </span>
           <h2 className="font-display text-4xl md:text-5xl font-bold uppercase tracking-wide text-white">
