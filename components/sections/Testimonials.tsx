@@ -67,7 +67,7 @@ export default function Testimonials() {
         viewport={{ once: true, margin: "-100px" }}
         transition={{ duration: 0.9 }}
       >
-        <span className="font-mono text-[0.6rem] tracking-[5px] text-amber mb-3 block uppercase">
+        <span className="font-sans text-[0.6rem] tracking-[5px] text-amber mb-3 block uppercase">
           // 04 — Student Voices
         </span>
         <h2 className="font-display text-[clamp(2.5rem,5vw,5rem)] tracking-[2px] uppercase leading-none text-paper">
@@ -103,7 +103,7 @@ export default function Testimonials() {
                   <div className="font-display text-[1.1rem] tracking-[1px] text-paper">
                     {testimonials[currentIndex].name}
                   </div>
-                  <div className="font-mono text-[0.62rem] tracking-[2px] text-text-dim uppercase">
+                  <div className="font-sans text-[0.62rem] tracking-[2px] text-text-dim uppercase">
                     {testimonials[currentIndex].role}
                   </div>
                 </div>
