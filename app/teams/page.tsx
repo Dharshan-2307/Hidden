@@ -1,13 +1,12 @@
-import TeamsHero from "@/components/teams/TeamsHero";
-import LeadershipSection from "@/components/teams/LeadershipSection";
-import TeamGrid from "@/components/teams/TeamGrid";
+import LanyardBoard from "@/components/teams/LanyardBoard";
+import DivisionChapters from "@/components/teams/DivisionChapters";
 import TeamGallery from "@/components/teams/TeamGallery";
 import FooterCTA from "@/components/teams/FooterCTA";
 import JoinTeamModal from "@/components/teams/JoinTeamModal";
 
 export default function TeamsPage() {
   return (
-    <main className="min-h-screen bg-[#071120] text-white overflow-x-hidden relative selection:bg-[#6BE6FF] selection:text-[#071120]">
+    <main className="min-h-screen bg-[#071120] text-white overflow-x-clip relative selection:bg-[#6BE6FF] selection:text-[#071120]">
       {/* ── FULL-PAGE TOPOGRAPHIC CONTOURS & AMBIENT LIGHTING ─────────────── */}
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
         <div
@@ -62,9 +61,8 @@ export default function TeamsPage() {
       </div>
 
       <div className="relative z-10">
-        <TeamsHero />
-        <LeadershipSection />
-        <TeamGrid />
+        <LanyardBoard />
+        <DivisionChapters />
         <TeamGallery />
         <FooterCTA />
         <JoinTeamModal />
