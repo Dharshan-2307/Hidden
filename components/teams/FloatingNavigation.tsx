@@ -35,7 +35,7 @@ export default function FloatingNavigation() {
             onClick={() => scrollTo(item.id)}
             className="group flex items-center justify-end gap-3"
           >
-            <span className="font-mono text-xs uppercase tracking-widest text-[#B8C7D9] opacity-0 group-hover:opacity-100 transition-opacity translate-x-4 group-hover:translate-x-0 duration-300 drop-shadow-[0_0_8px_rgba(107,230,255,0.8)]">
+            <span className="font-sans text-xs uppercase tracking-widest text-[#B8C7D9] opacity-0 group-hover:opacity-100 transition-opacity translate-x-4 group-hover:translate-x-0 duration-300 drop-shadow-[0_0_8px_rgba(107,230,255,0.8)]">
               {item.label}
             </span>
             <div className="w-2 h-2 rounded-full bg-[#0F1F35] border border-[rgba(255,255,255,0.2)] group-hover:bg-[#6BE6FF] group-hover:border-[#6BE6FF] group-hover:shadow-[0_0_15px_rgba(107,230,255,0.8)] transition-all duration-300" />
@@ -65,7 +65,7 @@ export default function FloatingNavigation() {
                 <button
                   key={item.id}
                   onClick={() => scrollTo(item.id)}
-                  className="text-right font-mono text-xs uppercase tracking-widest text-[#B8C7D9] py-2 hover:text-[#6BE6FF] transition-colors"
+                  className="text-right font-sans text-xs uppercase tracking-widest text-[#B8C7D9] py-2 hover:text-[#6BE6FF] transition-colors"
                 >
                   {item.label}
                 </button>
