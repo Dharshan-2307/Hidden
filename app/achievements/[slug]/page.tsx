@@ -101,7 +101,7 @@ export default async function AchievementDetailPage({
         {/* Back Breadcrumb */}
         <Link
           href="/achievements"
-          className="inline-flex items-center gap-2 text-[var(--muted)] hover:text-white transition-colors mb-10 font-mono text-xs tracking-wider uppercase group"
+          className="inline-flex items-center gap-2 text-[var(--muted)] hover:text-white transition-colors mb-10 font-sans text-xs tracking-wider uppercase group"
         >
           <span className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center border border-white/10 group-hover:bg-white/10 transition-colors">
             <ChevronLeft size={16} />
@@ -112,17 +112,17 @@ export default async function AchievementDetailPage({
         {/* Header */}
         <div className="mb-12">
           <div className="flex flex-wrap items-center gap-2.5 mb-5">
-            <span className="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-[var(--secondary)]/20 text-purple-200 border border-[var(--secondary)]/40">
+            <span className="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-sans font-bold uppercase tracking-wider bg-[var(--secondary)]/20 text-purple-200 border border-[var(--secondary)]/40">
               {achievement.scope} Achievement
             </span>
-            <span className="inline-flex items-center gap-1.5 bg-[var(--primary)]/15 text-[var(--primary)] px-3.5 py-1.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider border border-[var(--primary)]/30">
+            <span className="inline-flex items-center gap-1.5 bg-[var(--primary)]/15 text-[var(--primary)] px-3.5 py-1.5 rounded-full text-xs font-sans font-bold uppercase tracking-wider border border-[var(--primary)]/30">
               <Award size={14} /> {achievement.tier}
             </span>
-            <span className="inline-flex items-center gap-1.5 bg-white/5 text-white px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold uppercase tracking-wider border border-white/10">
+            <span className="inline-flex items-center gap-1.5 bg-white/5 text-white px-3.5 py-1.5 rounded-full text-xs font-sans font-semibold uppercase tracking-wider border border-white/10">
               <Trophy size={14} className="text-[var(--primary)]" />{" "}
               {achievement.category}
             </span>
-            <span className="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold bg-white/5 text-gray-200 border border-white/10">
+            <span className="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-sans font-semibold bg-white/5 text-gray-200 border border-white/10">
               {achievement.outcome}
             </span>
           </div>
@@ -131,7 +131,7 @@ export default async function AchievementDetailPage({
             {achievement.title}
           </h1>
 
-          <div className="flex flex-wrap gap-5 text-[var(--muted)] font-mono text-xs sm:text-sm">
+          <div className="flex flex-wrap gap-5 text-[var(--muted)] font-sans text-xs sm:text-sm">
             <div className="flex items-center gap-2">
               <Calendar size={16} className="text-[var(--primary)]" />
               {achievement.date}
@@ -184,7 +184,7 @@ export default async function AchievementDetailPage({
                 <ul className="space-y-3.5">
                   {achievement.teamMembers.map((member, i) => (
                     <li key={i} className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[var(--primary)]/20 to-[var(--secondary)]/20 flex items-center justify-center border border-white/10 text-white font-mono font-bold text-xs">
+                      <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[var(--primary)]/20 to-[var(--secondary)]/20 flex items-center justify-center border border-white/10 text-white font-sans font-bold text-xs">
                         {member.charAt(0)}
                       </div>
                       <span className="text-sm text-gray-200">{member}</span>
