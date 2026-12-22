@@ -22,7 +22,7 @@ export default function TeamsHero() {
           className="grid grid-cols-1 lg:grid-cols-[1.25fr_0.75fr] gap-10 items-end"
         >
           <div>
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/15 font-mono text-[11px] uppercase tracking-widest text-[#6BE6FF] mb-6">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/15 font-sans text-[11px] uppercase tracking-widest text-[#6BE6FF] mb-6">
               <Users size={13} /> ISTE MBU &bull; Chapter Directory
             </span>
 
@@ -45,20 +45,20 @@ export default function TeamsHero() {
           <div className="flex flex-col sm:flex-row lg:flex-col items-start lg:items-end justify-between gap-5">
             <div className="grid grid-cols-3 gap-6 w-full lg:w-auto border border-white/10 bg-[#0b1324]/75 backdrop-blur-md rounded-2xl px-6 py-4">
               <div>
-                <div className="text-2xl font-mono font-bold text-white">7</div>
-                <div className="text-[10px] font-mono uppercase tracking-wider text-gray-400">
+                <div className="text-2xl font-sans font-bold text-white">7</div>
+                <div className="text-[10px] font-sans uppercase tracking-wider text-gray-400">
                   Active Wings
                 </div>
               </div>
               <div className="border-l border-white/10 pl-5">
-                <div className="text-2xl font-mono font-bold text-[#00ffc8]">80+</div>
-                <div className="text-[10px] font-mono uppercase tracking-wider text-gray-400">
+                <div className="text-2xl font-sans font-bold text-[#00ffc8]">80+</div>
+                <div className="text-[10px] font-sans uppercase tracking-wider text-gray-400">
                   Core Members
                 </div>
               </div>
               <div className="border-l border-white/10 pl-5">
-                <div className="text-2xl font-mono font-bold text-white">25+</div>
-                <div className="text-[10px] font-mono uppercase tracking-wider text-gray-400">
+                <div className="text-2xl font-sans font-bold text-white">25+</div>
+                <div className="text-[10px] font-sans uppercase tracking-wider text-gray-400">
                   Events Run
                 </div>
               </div>
