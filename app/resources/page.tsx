@@ -84,7 +84,7 @@ export default function ResourcesPage() {
           <h1 className="text-5xl md:text-6xl font-display font-black uppercase tracking-tight mb-4">
             Knowledge <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--accent-purple)] to-[var(--accent-pink)]">Nexus</span>
           </h1>
-          <p className="text-gray-400 font-mono max-w-2xl mx-auto">
+          <p className="text-gray-400 font-sans max-w-2xl mx-auto">
             Access our curated repository of academic materials, workshop assets, and technical guides.
           </p>
         </div>
@@ -94,11 +94,11 @@ export default function ResourcesPage() {
           <BorderGlow glowColor="192 100 60" edgeSensitivity={50} className="w-full">
             <div className="bg-[#0f0f1a] p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
               <div className="max-w-2xl">
-                <div className="inline-block bg-[var(--accent-blue)]/20 text-[var(--accent-blue)] font-mono text-xs px-3 py-1 rounded-full uppercase tracking-widest mb-4 border border-[var(--accent-blue)]/30">
+                <div className="inline-block bg-[var(--accent-blue)]/20 text-[var(--accent-blue)] font-sans text-xs px-3 py-1 rounded-full uppercase tracking-widest mb-4 border border-[var(--accent-blue)]/30">
                   Featured Archive
                 </div>
                 <h2 className="text-3xl font-display font-bold mb-4">ISTE Hackathon 2024 Starter Kits</h2>
-                <p className="text-gray-400 mb-6 font-mono text-sm leading-relaxed">
+                <p className="text-gray-400 mb-6 font-sans text-sm leading-relaxed">
                   Everything you need to kickstart your hackathon project. Includes boilerplate code for Next.js, Firebase integration, and pre-built UI components from our design system.
                 </p>
                 <button className="bg-white text-black font-bold px-6 py-3 rounded hover:bg-gray-200 transition-colors flex items-center gap-2">
@@ -125,7 +125,7 @@ export default function ResourcesPage() {
                   <div className="p-3 bg-white/5 rounded-lg border border-white/10">
                     {getIcon(resource.type)}
                   </div>
-                  <span className="text-[10px] uppercase tracking-widest font-mono text-gray-500 bg-black/50 px-2 py-1 rounded">
+                  <span className="text-[10px] uppercase tracking-widest font-sans text-gray-500 bg-black/50 px-2 py-1 rounded">
                     {resource.tag}
                   </span>
                 </div>
@@ -133,7 +133,7 @@ export default function ResourcesPage() {
                 <h3 className="text-xl font-bold font-display mb-3 line-clamp-2">{resource.title}</h3>
                 <p className="text-gray-400 text-sm mb-8 flex-grow">{resource.description}</p>
                 
-                <a href={resource.link} className="inline-flex items-center gap-2 text-[var(--accent-purple)] hover:text-white font-mono text-sm tracking-widest uppercase transition-colors group mt-auto w-fit">
+                <a href={resource.link} className="inline-flex items-center gap-2 text-[var(--accent-purple)] hover:text-white font-sans text-sm tracking-widest uppercase transition-colors group mt-auto w-fit">
                   Access File <ExternalLink size={14} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                 </a>
               </div>
